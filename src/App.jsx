@@ -1,3 +1,4 @@
+import {CareerRecords} from './Career.jsx'
 import {clubStatus} from './clubStatus.js'
 import {useSyncActivity} from './syncActivity.js'
 import {currentLogo} from './adminExtras.mjs'
@@ -106,6 +107,7 @@ const rankCols=[['rank','순위'],['team','구단'],['games','경기'],['wins','
 const battingCols=[['name','선수'],['team','구단'],['avg','타율'],['hits','안타'],['hr','홈런'],['rbi','타점'],['ops','OPS']]
 const pitchingCols=[['name','선수'],['team','구단'],['era','ERA'],['wins','승'],['so','삼진'],['sv','세이브'],['hold','홀드']]
 function Portal(){
+ const [careerMode,setCareerMode]=useState(false);
  const syncing=useSyncActivity()
  useAdminRefresh()
  const adminContent=useAdminContent()
@@ -126,7 +128,7 @@ function Portal(){
  const filter=rows=>rows.filter(r=>[r.name,r.team,r.from,r.to].some(v=>String(v||'').toLowerCase().includes(query.toLowerCase())))
 
  return <div className={`portal ${league.toLowerCase()}`}><a className="skip-link" href="#portal-main" onClick={e=>{e.preventDefault();document.getElementById("portal-main")?.focus()}}>본문 바로가기</a><header><div className="top shell"><a className="brand" href="#CBO/홈" onClick={e=>{e.preventDefault();go('CBO')}}><svg className="portal-mark" viewBox="0 0 72 64" aria-hidden="true"><path d="M6 12 H18 L30 42 L42 12 H54 L33 57 H24 Z" fill="white"/><path d="M64 14 L55 22 Q43 15 38 28 Q33 42 46 45 Q52 46 57 40 L65 48 Q55 60 41 54 Q24 48 27 31 Q30 8 51 9 Q59 9 64 14Z" fill="white"/><path d="M8 57 L63 5" stroke="var(--header)" strokeWidth="5"/><path d="M8 57 L63 5" stroke="var(--header-muted)" strokeWidth="1.8"/></svg><span>VBO &amp; CBO <b>공식 포털</b><small>VBO X CBO Official Portal Site</small></span></a><div className="league-switch">{['CBO','VBO'].map(l=><button key={l} className={l===league?'active':''} aria-pressed={l===league} onClick={()=>go(l)}>{l}</button>)}</div></div><div className="nav-wrap"><nav className="shell" aria-label="주 메뉴">{menus.map(p=><button key={p} className={p===page?'selected':''} aria-current={p===page?'page':undefined} onClick={()=>go(league,p)}>{p}</button>)}</nav></div></header>{<div className="club-strip"><div className="shell club-strip-inner"><button className="league-emblem" onClick={()=>go(league)} aria-label={`${league} 홈`}><img decoding="async" src={league==='CBO'?cboLogo:v_league} alt={league}/></button>{teams.map(t=><button key={t.id} className={`club-link ${team?.id===t.id?'chosen':''}`} onClick={()=>go(league,'구단',t.id)} title={t.name} aria-label={t.name}><img decoding="async" src={t.logo} alt=""/></button>)}</div></div>}
- <main className="shell" id="portal-main" tabIndex={-1}><div className="context"><div><span className="dot"/> {league} LEAGUE <span className="slash">/</span> {page}</div>{page==='구단'&&!team&&<select aria-label="구단 참가 시즌 선택" value={clubSeasonId} onChange={e=>setClubSeason(e.target.value)}><option value="all">전체</option>{data.seasons.map(x=><option key={x.id} value={x.id}>{x.label}</option>)}</select>}{!['선수이동현황','관리자','구단'].includes(page)&&<select aria-label="시즌 선택" value={s.id} onChange={e=>{setSeason(e.target.value)}}>{data.seasons.map(x=><option key={x.id} value={x.id}>{x.label}</option>)}</select>}</div>
+ <main className="shell" id="portal-main" tabIndex={-1}><div className="context"><div><span className="dot"/> {league} LEAGUE <span className="slash">/</span> {page}</div>{page==='구단'&&!team&&<select aria-label="구단 참가 시즌 선택" value={clubSeasonId} onChange={e=>setClubSeason(e.target.value)}><option value="all">전체</option>{data.seasons.map(x=><option key={x.id} value={x.id}>{x.label}</option>)}</select>}{!['선수이동현황','관리자','구단'].includes(page)&&<select aria-label="시즌 선택" value={page==='기록실'&&careerMode?'career':s.id} onChange={e=>{if(e.target.value==='career'){setCareerMode(true)}else{setCareerMode(false);setSeason(e.target.value)}}}>{page==='기록실'&&<option value="career">통산</option>}{data.seasons.map(x=><option key={x.id} value={x.id}>{x.label}</option>)}</select>}</div>
  
  <div className="sync-notice" role="status">공식 홈페이지 베타 운영 중입니다.</div>
  {syncing>0&&<div className="sync-notice" role="status">데이터를 불러오는 중 · 기존 기록은 계속 조회할 수 있습니다.</div>}
@@ -138,7 +140,7 @@ function Portal(){
  {page==='일정·결과'&&<Schedule key={league+s.id} season={s}/>}
  {page==='순위'&&<Rankings key={league+s.id} season={s}/>}
  {page==='선수 프로필'&&<PlayerProfile key={route.playerId} league={league} id={route.playerId} data={{teams:[...vboTeams.map(logoMap),...cboTeams.map(logoMap),{...logoMap(historicalTeams.find(t=>t.id==='nxt')),color:'#17243B',accent:'#CBD5E1'},...historicalTeams],seasons:[...updatedLeague('VBO').seasons,...updatedLeague('CBO').seasons.map(s=>({...s,id:"cbo"+s.id}))]}}/>}
- {page==='기록실'&&<Records key={league+s.id} league={league} season={s} teams={[...s.teams].sort(compareTeams)}/>}
+ {page==='기록실'&&(careerMode?<CareerRecords key={league} league={league} data={data}/>:<Records key={league+s.id} league={league} season={s} teams={[...s.teams].sort(compareTeams)}/>)}
  {page==='구단'&&<Panel title={team?team.name:clubSeasonId==='all'?'전체 구단':`${selectedClubSeason.label} 참가 구단`} action={team&&<button className="text-button" onClick={()=>go(league,'구단')}>← 전체 구단</button>}>{team?<ClubDetail key={league+team.id} team={team} league={league} data={data}/>:clubSeasonId!=='all'?<div className="team-grid">{seasonClubs.map(clubCard)}</div>:<><div className="team-grid">{activeClubs.map(clubCard)}</div>{archivedClubs.length>0&&<section><div className="panel-head" style={{borderTop:"1px solid var(--line)"}}><h2>역대 구단 · 휴단 구단</h2></div><div className="team-grid">{archivedClubs.map(clubCard)}</div></section>}</>}</Panel>}
  {page==='선수이동현황'&&<Moves key={league} data={data} league={league}/>}
  {page==='관리자'&&<Admin/>}
