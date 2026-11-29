@@ -1,4 +1,3 @@
-import {STATIC_PREVIEW} from './previewMode.js';
 import {trackedJson} from './syncActivity.js'
 import {useSyncExternalStore,useEffect} from 'react'
 const key='vbo-moves-v2',listeners=new Set()
@@ -8,6 +7,6 @@ try{const c=JSON.parse(localStorage.getItem(key)||'null');if(Array.isArray(c?.se
 const subscribe=f=>{listeners.add(f);return()=>listeners.delete(f)}
 const emit=s=>{state=s;listeners.forEach(f=>f())}
 export function useMoves(){return useSyncExternalStore(subscribe,()=>state)}
-export async function refreshMoves(){if(STATIC_PREVIEW)return;if(pending)return pending;pending=(async()=>{try{const d=await trackedJson('/api/vbo-moves',{cache:'no-store',signal:AbortSignal.timeout(45000)});if(!Array.isArray(d.seasons)||!d.updatedAt)throw Error();try{localStorage.setItem(key,JSON.stringify(d))}catch{}emit({...d,status:'live',syncFailed:false})}catch{emit({...state,status:state.updatedAt?'cached':'snapshot',syncFailed:true})}})().finally(()=>{pending=null});return pending}
+export async function refreshMoves(){if(pending)return pending;pending=(async()=>{try{const d=await trackedJson('/api/vbo-moves',{cache:'no-store',signal:AbortSignal.timeout(45000)});if(!Array.isArray(d.seasons)||!d.updatedAt)throw Error();try{localStorage.setItem(key,JSON.stringify(d))}catch{}emit({...d,status:'live',syncFailed:false})}catch{emit({...state,status:state.updatedAt?'cached':'snapshot',syncFailed:true})}})().finally(()=>{pending=null});return pending}
 export function useMovesRefresh(){useEffect(()=>{refreshMoves();const t=setInterval(refreshMoves,300000);return()=>clearInterval(t)},[])}
 export const teamId=n=>({'AX위너스':'ax','네이버가디언즈':'naver','로데핑거팁스':'rode','방망이스윙스':'swings','성남방망이스윙스':'swings','크라운비어스':'crown','SB트리아나':'sb','SB라베가':'sb','한진거너스':'hanjin','르노마스터즈':'renault','로얄피닉스':'royal','GS브레이커스':'gs','NXT나이츠':'nxt','TVA타임스':'tva','UL스미이치몬즈':'ul','CJ위치스':'cj','KS나이츠':'ks','LU스타즈':'lu','LUStars':'lu','DMRT플러스':'dmrt','YDP라베가':'ydp','스럽게처음처럼':'seureopge','나이키챔피언스':'seureopge','나이키드래곤즈':'seureopge','KFC드래곤즈':'seureopge','KnightX':'ks','아디다스러너즈':'ks'})[String(n||'').replace(/\s/g,'')]

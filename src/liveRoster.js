@@ -1,4 +1,3 @@
-import {STATIC_PREVIEW} from './previewMode.js';
 import {trackedJson} from './syncActivity.js'
 import {applyAdminExtras} from './adminExtras.mjs'
 import {currentAdminContent,subscribeAdminContent} from './adminContent.js'
@@ -46,7 +45,7 @@ subscribeSeason(()=>{if(rebuildTimer)return;rebuildTimer=setTimeout(()=>{rebuild
 subscribeAdminContent(emit);
 export const currentPlayers=()=>state.players;
 async function read(k){try{const d=await trackedJson('/api/'+k+'-roster',{cache:'no-store',signal:AbortSignal.timeout(35000)});if(!Array.isArray(d.rosters)||!d.rosters.length||!d.updatedAt)throw Error();sources[k]={...d,status:'live'};try{localStorage.setItem(keys[k],JSON.stringify(d))}catch{}}catch{sources[k].status=sources[k].updatedAt?'cached':'snapshot'}}
-export async function refreshRoster(){if(STATIC_PREVIEW)return;if(pending)return pending;pending=Promise.all([read('vbo'),read('cbo')]).then(emit).finally(()=>pending=null);return pending}
+export async function refreshRoster(){if(pending)return pending;pending=Promise.all([read('vbo'),read('cbo')]).then(emit).finally(()=>pending=null);return pending}
 function subscribe(f){listeners.add(f);return()=>listeners.delete(f)}
 export function useRosterData(){return useSyncExternalStore(subscribe,()=>state)}
 export function useRosterRefresh(){useEffect(()=>{refreshRoster();const timer=setInterval(refreshRoster,300000);return()=>clearInterval(timer)},[])}
