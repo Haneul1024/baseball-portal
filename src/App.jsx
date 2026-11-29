@@ -1,3 +1,4 @@
+import {installTableDrag} from './tableDrag.js'
 import {CareerRecords} from './Career.jsx'
 import {clubStatus} from './clubStatus.js'
 import {useSyncActivity} from './syncActivity.js'
@@ -154,4 +155,4 @@ class PortalErrorBoundary extends Component {
  componentDidCatch(error){console.error('Portal render error',error)}
  render(){if(this.state.failed)return <main className="portal-error" role="alert"><h1>화면을 표시하지 못했습니다.</h1><p>잠시 후 다시 시도해 주세요. 저장된 관리자 설정과 원본 기록은 삭제하지 않습니다.</p><div><button onClick={()=>this.setState(s=>({failed:false,attempt:s.attempt+1}))}>다시 시도</button><button onClick={()=>{location.hash='#CBO/홈';this.setState(s=>({failed:false,attempt:s.attempt+1}))}}>홈으로 이동</button></div></main>;return <Portal key={this.state.attempt}/>}
 }
-export default function App(){return <PortalErrorBoundary/>}
+export default function App(){useEffect(()=>installTableDrag(),[]);return <PortalErrorBoundary/>}
