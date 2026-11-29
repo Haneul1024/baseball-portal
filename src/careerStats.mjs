@@ -11,3 +11,16 @@ export const formatCareer=(k,r)=>format(k,r?.[k]);
 export function playerTotals(profiles,league,stage,kind){return Object.entries(profiles).flatMap(([id,p])=>{const rs=p.records.filter(r=>careerSeason(r.season)&&(league==='CBO'?r.season.startsWith('cbo'):!r.season.startsWith('cbo'))&&r.stage===stage&&r.kind===kind);return rs.length?[{id,name:p.displayName||p.name,...career(rs,kind),seasons:rs.length}]:[]});}
 export function teamTotals(seasons,stage,id){let rows=[];for(const s of seasons){if(!careerSeason(s.id))continue;if(stage==='regular'){const r=s.standings?.find(x=>canonicalClub(x.id)===id);if(!r)continue;const gs=(s.games||[]).filter(g=>[g.home,g.away].some(t=>canonicalClub(t)===id)&&finite(g.homeScore)&&finite(g.awayScore));const scores=gameTotals(gs,id);const complete=scores.games===r.games&&scores.wins===r.wins&&scores.losses===r.losses&&scores.draws===r.draws;rows.push({...r,runs:finite(r.runs)?r.runs:complete?scores.runs:null,allowed:finite(r.allowed)?r.allowed:complete?scores.allowed:null});}else{const gs=(s.series||[]).flatMap(x=>x.games||[]).filter(g=>[g.home,g.away].some(t=>canonicalClub(t)===id)&&finite(g.homeScore)&&finite(g.awayScore));if(gs.length)rows.push(gameTotals(gs,id));}}const o=Object.fromEntries(['games','wins','losses','draws','runs','allowed'].map(k=>[k,total(rows,k)]));if(finite(o.wins)&&finite(o.losses)&&o.wins+o.losses>0)o.pct=o.wins/(o.wins+o.losses);if(finite(o.runs)&&finite(o.allowed))o.diff=o.runs-o.allowed;return {...o,seasons:rows.length};}
 function gameTotals(gs,id){const o={games:gs.length,wins:0,losses:0,draws:0,runs:0,allowed:0};for(const g of gs){const home=canonicalClub(g.home)===id;const a=home?g.homeScore:g.awayScore,b=home?g.awayScore:g.homeScore;o.runs+=a;o.allowed+=b;o[a>b?'wins':a<b?'losses':'draws']++;}return o;}
+
+// Official team total rows, not player totals (traded players and incomplete profiles).
+export function clubStatTotals(sources,id,kind){
+  const rows=[];
+  for(const [season,data] of sources){
+    if(!careerSeason(season))continue;
+    for(const r of data?.[kind]?.team||[]){
+      if(canonicalClub(r.team)!==canonicalClub(id))continue;
+      rows.push({...r,season});
+    }
+  }
+  return {...career(rows,kind),seasons:new Set(rows.map(r=>r.season)).size};
+}
