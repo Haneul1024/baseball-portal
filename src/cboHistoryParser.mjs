@@ -1,0 +1,17 @@
+export const historyTabs={AX:'ax',NXT:'nxt',네이버:'naver',성남:'swings',크라운:'crown',로데:'rode',GS:'gs',UL:'ul',TVA:'tva',성북:'sb',' 이적 선수 통합':'transfer'};
+const keys={'경기':'games','경기수':'games','이닝':'ip','ERA':'era','승':'wins','패':'losses','세':'sv','홀':'hold','블론세이브':'bs','완투':'cg','완봉':'sho','탈삼진':'so','피안타':'hits','피홈런':'hr','자책점':'er','실점':'runs','사사구':'walks','WHIP':'whip','FIP':'fip','피안타율':'baa','승률':'wpct','타수':'ab','타율':'avg','안타':'hits','2루타':'doubles','3루타':'triples','홈런':'hr','타점':'rbi','득점':'runs','희생플라이':'sf','병살타':'gdp','도루':'sb','도실':'cs','삼진':'so','결승타':'gw','출루율':'obp','장타율':'slg','OPS':'ops','도루성공률':'sbpct'};
+const txt=x=>String(x??'').trim();
+function num(x){const s=txt(x).replaceAll(',','');if(!s||s==='-'||!Number.isFinite(Number(s.replace(/%$/,''))))return null;return Number(s.replace(/%$/,''))/(s.endsWith('%')?100:1)}
+function ip(x){const s=txt(x),m=s.match(/^(?:(\d+)\s+)?([12])\/3$/);if(m)return 3*Number(m[1]||0)+Number(m[2]);const n=num(x);return n===null?null:Math.round(n*3)}
+const nameOf=n=>n.replace(/\s/g,'')==='탐슨'?'탐슨':n;
+export function parseCboHistory(sheets,previous){const out={file:'CBO 1시즌 · Google Sheets',teams:Object.values(historyTabs).filter(t=>t!=='transfer'),qualification:{pa:100,ip:108,games:36},bat:{club:[],league:[],team:[]},pitch:{club:[],league:[],team:[]}};const combined={bat:[],pitch:[]};
+ for(const [tab,team] of Object.entries(historyTabs)){const rows=sheets[tab];if(!rows)throw Error('Missing tab '+tab);let kind,headers;const seen=new Set();for(const row of rows){const raw=txt(row[1]);if(raw==='투수'||raw==='타자'){kind=raw==='투수'?'pitch':'bat';headers=null;continue}if(raw==='이름/포지션'&&kind){headers=row.map(x=>keys[txt(x).replace(/\s/g,'')]);seen.add(kind);continue}if(!kind||!headers)continue;const total=/^(투수 |타자 )?합계$/.test(raw),split=raw.lastIndexOf('/');if(!total&&split<1)continue;const r={team,name:total?raw:nameOf(raw.slice(0,split).trim()),position:total?'':raw.slice(split+1).trim()};headers.forEach((k,i)=>{if(k){const n=k==='ip'?ip(row[i]):num(row[i]);if(n!==null)r[k]=n}});if(kind==='bat'&&[r.ab,r.walks,r.sf].every(Number.isFinite))r.pa=r.ab+r.walks+r.sf;if(total){if(team!=='transfer')out[kind].team.push(r);headers=null}else if(r.games!=null&&r.games>=0)(team==='transfer'?combined[kind]:out[kind].club).push(r)}if(seen.size!==2)throw Error('Missing headers '+tab)}
+ for(const k of ['bat','pitch']){if(out[k].team.length!==10)throw Error('Incomplete team totals '+k);const exclude=new Set();for(const r of combined[k]){const stints=out[k].club.filter(x=>x.name===r.name);const old=previous?.[k]?.league?.find(x=>x.team==='transfer'&&nameOf(x.name)===r.name);const teams=[...new Set(stints.map(x=>x.team))];if(teams.length>1||old){r.teams=teams;r.latestTeam=teams.includes(old?.latestTeam)?old.latestTeam:teams.length===1?teams[0]:undefined;r.stintTeams=r.latestTeam?[...teams.filter(t=>t!==r.latestTeam),r.latestTeam]:teams;for(const x of stints)exclude.add(x); }else if(stints.length===1){r.latestTeam=stints[0].team;exclude.add(stints[0]);} }out[k].league=[...out[k].club.filter(x=>!exclude.has(x)),...combined[k]];}return out;}
+
+// Tab order is not transfer chronology. Only the verified final club is directional.
+export function cboStintDisplay(record){
+ const teams=[...new Set(record.stintTeams||record.teams||[])];
+ const last=teams.includes(record.latestTeam)?record.latestTeam:null;
+ const ordered=last?[...teams.filter(t=>t!==last),last]:teams;
+ return ordered.map((team,i)=>({team,separator:i===0?'':last&&team===last?' → ':' / '}));
+}
