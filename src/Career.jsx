@@ -11,7 +11,7 @@ const teamFields=[['games','경기'],['wins','승'],['losses','패'],['draws','�
 const highlights={bat:['avg','hits','hr','rbi','runs','sb','ops','games'],pitch:['era','wins','losses','sv','hold','so','ip','whip']};
 const leaders={bat:['hits','hr','rbi','runs','sb'],pitch:['wins','so','sv','hold','ip']};
 const link=(r,l)=><a className="player-link" href={'#'+l+'/선수%20프로필/'+encodeURIComponent(r.id)}>{r.name}</a>;
-const note='확보된 기록 기준 · 일부 시즌 누락 합계는 * 표시 · 전부 누락은 — 표시 · 사사구 포함 원본 집계 기준 · 제1회 WBO는 통산 제외';
+const note='확보된 기록 기준 · 일부 과거 시즌의 기록이 누락될 수 있음 · 전부 누락은 — 표시 · 사사구 포함 원본 집계 기준 · 제1회 WBO는 통산 제외';
 export function CareerSummary({rows,kind}){const t=career(rows,kind);return <div className="career-metrics">{highlights[kind].map(k=><div key={k}><small>{fields[kind].find(f=>f[0]===k)?.[1]}</small><strong>{formatCareer(k,t)}</strong></div>)}</div>}
 function useClubSources(league,stage){const a=useLiveSeason(),b=useLiveCboSeason(),c=useLiveCboHistory();return stage==='post'?(league==='VBO'?[['vbo4',post]]:[]):league==='CBO'?[['cbo1',c.records||cbo],['cbo2',b.records]]:[...Object.entries(vbo),['vbo5',a.records]];}
 function clubPlayers(sources,team,kind,league,profiles){const groups=new Map();for(const [sid,d] of sources.filter(([sid])=>careerSeason(sid)))for(const r of d?.[kind]?.club||[]){if(canonicalClub(r.team)!==team)continue;const id=playerId(r.name,r.team,league,sid,r.position);if(!id||!profiles[id])continue;const p=profiles[id];if(!groups.has(id))groups.set(id,{id,name:p.displayName||p.name,rows:[]});groups.get(id).rows.push({...r,season:sid});}return [...groups.values()].map(r=>({...r,...career(r.rows,kind)}));}

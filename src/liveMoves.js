@@ -6,6 +6,8 @@ let state={...seed,status:'snapshot'},pending
 try{const c=JSON.parse(localStorage.getItem(key)||'null');if(Array.isArray(c?.seasons)&&c.updatedAt)state={...c,status:'cached'}}catch{}
 const subscribe=f=>{listeners.add(f);return()=>listeners.delete(f)}
 const emit=s=>{state=s;listeners.forEach(f=>f())}
+export const currentMoves=()=>state;
+export const subscribeMoves=subscribe;
 export function useMoves(){return useSyncExternalStore(subscribe,()=>state)}
 export async function refreshMoves(){if(pending)return pending;pending=(async()=>{try{const d=await trackedJson('/api/vbo-moves',{cache:'no-store',signal:AbortSignal.timeout(45000)});if(!Array.isArray(d.seasons)||!d.updatedAt)throw Error();try{localStorage.setItem(key,JSON.stringify(d))}catch{}emit({...d,status:'live',syncFailed:false})}catch{emit({...state,status:state.updatedAt?'cached':'snapshot',syncFailed:true})}})().finally(()=>{pending=null});return pending}
 export function useMovesRefresh(){useEffect(()=>{refreshMoves();const t=setInterval(refreshMoves,300000);return()=>clearInterval(t)},[])}

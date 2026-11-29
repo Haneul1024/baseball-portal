@@ -1,6 +1,6 @@
 import {useSyncExternalStore,useEffect} from 'react';
-let state={notices:[],photos:{},clubs:{},clubStatuses:{},identityRules:[],logos:{},mascots:{},catchphraseImages:{},catchphrases:{},playerInfo:{},awards:[],revision:0},listeners=new Set(),pending,loaded=false;
-const emit=d=>{loaded=true;state={clubs:{},clubStatuses:{},identityRules:[],logos:{},mascots:{},catchphraseImages:{},catchphrases:{},playerInfo:{},awards:[],...d};listeners.forEach(f=>f())};
+let state={notices:[],photos:{},clubs:{},clubStatuses:{},entries:{},identityRules:[],logos:{},mascots:{},catchphraseImages:{},catchphrases:{},playerInfo:{},awards:[],revision:0},listeners=new Set(),pending,loaded=false;
+const emit=d=>{loaded=true;state={clubs:{},clubStatuses:{},entries:{},identityRules:[],logos:{},mascots:{},catchphraseImages:{},catchphrases:{},playerInfo:{},awards:[],...d};listeners.forEach(f=>f())};
 const subscribe=f=>{listeners.add(f);return()=>listeners.delete(f)};
 export const useAdminContent=()=>useSyncExternalStore(subscribe,()=>state);
 let adminToken=null;

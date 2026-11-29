@@ -1,3 +1,6 @@
+import {buildEntries} from './entryRoster.mjs'
+import {currentMoves,subscribeMoves,teamId} from './liveMoves.js'
+import {playerMoves,isRetired} from './playerStatus.js'
 import {trackedJson} from './syncActivity.js'
 import {applyAdminExtras} from './adminExtras.mjs'
 import {currentAdminContent,subscribeAdminContent} from './adminContent.js'
@@ -38,11 +41,12 @@ function merge(){
  const all=[...rosters,...base.rosters.filter(r=>r.season!=='vbo5')].map(r=>({...r,id:ids[r.id]||legacy[r.id]||r.id}));
  return {profiles:byId,identityKeys:legacy,conflicts:[...conflicts],rosters:all};
 }
-const makeState=()=>({players:applyAdminExtras(applyIdentityRules(merge(),currentAdminContent().identityRules),currentAdminContent()),status:sources.vbo.status,updatedAt:sources.vbo.updatedAt,cboStatus:sources.cbo.status,cboUpdatedAt:sources.cbo.updatedAt});let state=makeState();
+const makeState=()=>({players:buildEntries(applyAdminExtras(applyIdentityRules(merge(),currentAdminContent().identityRules),currentAdminContent()),currentAdminContent(),currentMoves().seasons,teamId,playerMoves,isRetired),status:sources.vbo.status,updatedAt:sources.vbo.updatedAt,cboStatus:sources.cbo.status,cboUpdatedAt:sources.cbo.updatedAt});let state=makeState();
 const emit=()=>{state=makeState();listeners.forEach(f=>f())};
 let rebuildTimer;
 subscribeSeason(()=>{if(rebuildTimer)return;rebuildTimer=setTimeout(()=>{rebuildTimer=null;emit()},50)});
 subscribeAdminContent(emit);
+subscribeMoves(emit);
 export const currentPlayers=()=>state.players;
 async function read(k){try{const d=await trackedJson('/api/'+k+'-roster',{cache:'no-store',signal:AbortSignal.timeout(35000)});if(!Array.isArray(d.rosters)||!d.rosters.length||!d.updatedAt)throw Error();sources[k]={...d,status:'live'};try{localStorage.setItem(keys[k],JSON.stringify(d))}catch{}}catch{sources[k].status=sources[k].updatedAt?'cached':'snapshot'}}
 export async function refreshRoster(){if(pending)return pending;pending=Promise.all([read('vbo'),read('cbo')]).then(emit).finally(()=>pending=null);return pending}
