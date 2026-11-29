@@ -1,0 +1,1850 @@
+{
+  "games": [
+    {
+      "round": 1,
+      "away": "ax",
+      "home": "gs",
+      "venue": "서울",
+      "awayScore": 6,
+      "homeScore": 4
+    },
+    {
+      "round": 1,
+      "away": "rode",
+      "home": "ul",
+      "venue": "스미이치",
+      "awayScore": 7,
+      "homeScore": 3
+    },
+    {
+      "round": 1,
+      "away": "naver",
+      "home": "swings",
+      "venue": "성남",
+      "awayScore": 1,
+      "homeScore": 5
+    },
+    {
+      "round": 1,
+      "away": "crown",
+      "home": "nxt",
+      "venue": "넥스트",
+      "awayScore": 9,
+      "homeScore": 5
+    },
+    {
+      "round": 1,
+      "away": "tva",
+      "home": "sb",
+      "venue": "정릉",
+      "awayScore": 5,
+      "homeScore": 0
+    },
+    {
+      "round": 2,
+      "away": "ax",
+      "home": "gs",
+      "venue": "서울",
+      "awayScore": 15,
+      "homeScore": 6
+    },
+    {
+      "round": 2,
+      "away": "rode",
+      "home": "ul",
+      "venue": "스미이치",
+      "awayScore": 3,
+      "homeScore": 4
+    },
+    {
+      "round": 2,
+      "away": "naver",
+      "home": "swings",
+      "venue": "성남",
+      "awayScore": 3,
+      "homeScore": 8
+    },
+    {
+      "round": 2,
+      "away": "crown",
+      "home": "nxt",
+      "venue": "넥스트",
+      "awayScore": 5,
+      "homeScore": 4
+    },
+    {
+      "round": 2,
+      "away": "tva",
+      "home": "sb",
+      "venue": "정릉",
+      "awayScore": 2,
+      "homeScore": 1
+    },
+    {
+      "round": 3,
+      "away": "ul",
+      "home": "ax",
+      "venue": "청운",
+      "awayScore": 5,
+      "homeScore": 7
+    },
+    {
+      "round": 3,
+      "away": "gs",
+      "home": "swings",
+      "venue": "성남",
+      "awayScore": 4,
+      "homeScore": 10
+    },
+    {
+      "round": 3,
+      "away": "nxt",
+      "home": "rode",
+      "venue": "에너하임",
+      "awayScore": 0,
+      "homeScore": 1
+    },
+    {
+      "round": 3,
+      "away": "sb",
+      "home": "naver",
+      "venue": "판교",
+      "awayScore": 5,
+      "homeScore": 2
+    },
+    {
+      "round": 3,
+      "away": "tva",
+      "home": "crown",
+      "venue": "비어스",
+      "awayScore": 8,
+      "homeScore": 4
+    },
+    {
+      "round": 4,
+      "away": "ul",
+      "home": "ax",
+      "venue": "청운",
+      "awayScore": 5,
+      "homeScore": 2
+    },
+    {
+      "round": 4,
+      "away": "gs",
+      "home": "swings",
+      "venue": "성남",
+      "awayScore": 1,
+      "homeScore": 2
+    },
+    {
+      "round": 4,
+      "away": "nxt",
+      "home": "rode",
+      "venue": "에너하임",
+      "awayScore": 4,
+      "homeScore": 3
+    },
+    {
+      "round": 4,
+      "away": "sb",
+      "home": "naver",
+      "venue": "판교",
+      "awayScore": 11,
+      "homeScore": 4
+    },
+    {
+      "round": 4,
+      "away": "tva",
+      "home": "crown",
+      "venue": "비어스",
+      "awayScore": 5,
+      "homeScore": 4
+    },
+    {
+      "round": 5,
+      "away": "swings",
+      "home": "ax",
+      "venue": "청운",
+      "awayScore": 0,
+      "homeScore": 2
+    },
+    {
+      "round": 5,
+      "away": "nxt",
+      "home": "ul",
+      "venue": "스미이치",
+      "awayScore": 2,
+      "homeScore": 3
+    },
+    {
+      "round": 5,
+      "away": "sb",
+      "home": "gs",
+      "venue": "서울",
+      "awayScore": 3,
+      "homeScore": 1
+    },
+    {
+      "round": 5,
+      "away": "rode",
+      "home": "tva",
+      "venue": "시관국",
+      "awayScore": 3,
+      "homeScore": 5
+    },
+    {
+      "round": 5,
+      "away": "naver",
+      "home": "crown",
+      "venue": "비어스",
+      "awayScore": 5,
+      "homeScore": 2
+    },
+    {
+      "round": 6,
+      "away": "swings",
+      "home": "ax",
+      "venue": "청운",
+      "awayScore": 5,
+      "homeScore": 2
+    },
+    {
+      "round": 6,
+      "away": "nxt",
+      "home": "ul",
+      "venue": "스미이치",
+      "awayScore": 3,
+      "homeScore": 4
+    },
+    {
+      "round": 6,
+      "away": "sb",
+      "home": "gs",
+      "venue": "서울",
+      "awayScore": 3,
+      "homeScore": 5
+    },
+    {
+      "round": 6,
+      "away": "rode",
+      "home": "tva",
+      "venue": "시관국",
+      "awayScore": 2,
+      "homeScore": 3
+    },
+    {
+      "round": 6,
+      "away": "naver",
+      "home": "crown",
+      "venue": "비어스",
+      "awayScore": 0,
+      "homeScore": 4
+    },
+    {
+      "round": 7,
+      "away": "ax",
+      "home": "nxt",
+      "venue": "넥스트",
+      "awayScore": 3,
+      "homeScore": 4
+    },
+    {
+      "round": 7,
+      "away": "swings",
+      "home": "sb",
+      "venue": "정릉",
+      "awayScore": 7,
+      "homeScore": 3
+    },
+    {
+      "round": 7,
+      "away": "ul",
+      "home": "tva",
+      "venue": "시관국",
+      "awayScore": 1,
+      "homeScore": 4
+    },
+    {
+      "round": 7,
+      "away": "crown",
+      "home": "gs",
+      "venue": "서울",
+      "awayScore": 5,
+      "homeScore": 3
+    },
+    {
+      "round": 7,
+      "away": "naver",
+      "home": "rode",
+      "venue": "에너하임",
+      "awayScore": 5,
+      "homeScore": 2
+    },
+    {
+      "round": 8,
+      "away": "ax",
+      "home": "nxt",
+      "venue": "넥스트",
+      "awayScore": 1,
+      "homeScore": 4
+    },
+    {
+      "round": 8,
+      "away": "swings",
+      "home": "sb",
+      "venue": "정릉",
+      "awayScore": 10,
+      "homeScore": 0
+    },
+    {
+      "round": 8,
+      "away": "ul",
+      "home": "tva",
+      "venue": "시관국",
+      "awayScore": 3,
+      "homeScore": 6
+    },
+    {
+      "round": 8,
+      "away": "crown",
+      "home": "gs",
+      "venue": "서울",
+      "awayScore": 4,
+      "homeScore": 3
+    },
+    {
+      "round": 8,
+      "away": "naver",
+      "home": "rode",
+      "venue": "에너하임",
+      "awayScore": 3,
+      "homeScore": 0
+    },
+    {
+      "round": 9,
+      "away": "ax",
+      "home": "sb",
+      "venue": "정릉",
+      "awayScore": 4,
+      "homeScore": 3
+    },
+    {
+      "round": 9,
+      "away": "tva",
+      "home": "nxt",
+      "venue": "넥스트",
+      "awayScore": 3,
+      "homeScore": 2
+    },
+    {
+      "round": 9,
+      "away": "crown",
+      "home": "swings",
+      "venue": "성남",
+      "awayScore": 8,
+      "homeScore": 2
+    },
+    {
+      "round": 9,
+      "away": "naver",
+      "home": "ul",
+      "venue": "스미이치",
+      "awayScore": 1,
+      "homeScore": 3
+    },
+    {
+      "round": 9,
+      "away": "gs",
+      "home": "rode",
+      "venue": "에너하임",
+      "awayScore": 2,
+      "homeScore": 3
+    },
+    {
+      "round": 10,
+      "away": "ax",
+      "home": "sb",
+      "venue": "정릉",
+      "awayScore": 6,
+      "homeScore": 12
+    },
+    {
+      "round": 10,
+      "away": "tva",
+      "home": "nxt",
+      "venue": "넥스트",
+      "awayScore": 5,
+      "homeScore": 0
+    },
+    {
+      "round": 10,
+      "away": "crown",
+      "home": "swings",
+      "venue": "성남",
+      "awayScore": 3,
+      "homeScore": 9
+    },
+    {
+      "round": 10,
+      "away": "naver",
+      "home": "ul",
+      "venue": "스미이치",
+      "awayScore": 6,
+      "homeScore": 3
+    },
+    {
+      "round": 10,
+      "away": "gs",
+      "home": "rode",
+      "venue": "에너하임",
+      "awayScore": 5,
+      "homeScore": 7
+    },
+    {
+      "round": 11,
+      "away": "tva",
+      "home": "ax",
+      "venue": "청운",
+      "awayScore": 1,
+      "homeScore": 0
+    },
+    {
+      "round": 11,
+      "away": "sb",
+      "home": "crown",
+      "venue": "비어스",
+      "awayScore": 11,
+      "homeScore": 6
+    },
+    {
+      "round": 11,
+      "away": "nxt",
+      "home": "naver",
+      "venue": "판교",
+      "awayScore": 0,
+      "homeScore": 5
+    },
+    {
+      "round": 11,
+      "away": "swings",
+      "home": "rode",
+      "venue": "에너하임",
+      "awayScore": 4,
+      "homeScore": 3
+    },
+    {
+      "round": 11,
+      "away": "ul",
+      "home": "gs",
+      "venue": "서울",
+      "awayScore": 2,
+      "homeScore": 3
+    },
+    {
+      "round": 12,
+      "away": "tva",
+      "home": "ax",
+      "venue": "청운",
+      "awayScore": 6,
+      "homeScore": 1
+    },
+    {
+      "round": 12,
+      "away": "sb",
+      "home": "crown",
+      "venue": "비어스",
+      "awayScore": 2,
+      "homeScore": 4
+    },
+    {
+      "round": 12,
+      "away": "nxt",
+      "home": "naver",
+      "venue": "판교",
+      "awayScore": 7,
+      "homeScore": 6
+    },
+    {
+      "round": 12,
+      "away": "swings",
+      "home": "rode",
+      "venue": "에너하임",
+      "awayScore": 0,
+      "homeScore": 5
+    },
+    {
+      "round": 12,
+      "away": "ul",
+      "home": "gs",
+      "venue": "서울",
+      "awayScore": 5,
+      "homeScore": 4
+    },
+    {
+      "round": 13,
+      "away": "ax",
+      "home": "crown",
+      "venue": "비어스",
+      "awayScore": 4,
+      "homeScore": 3
+    },
+    {
+      "round": 13,
+      "away": "naver",
+      "home": "tva",
+      "venue": "시관국",
+      "awayScore": 5,
+      "homeScore": 4
+    },
+    {
+      "round": 13,
+      "away": "sb",
+      "home": "rode",
+      "venue": "에너하임",
+      "awayScore": 1,
+      "homeScore": 3
+    },
+    {
+      "round": 13,
+      "away": "gs",
+      "home": "nxt",
+      "venue": "넥스트",
+      "awayScore": 5,
+      "homeScore": 1
+    },
+    {
+      "round": 13,
+      "away": "ul",
+      "home": "swings",
+      "venue": "성남",
+      "awayScore": 4,
+      "homeScore": 0
+    },
+    {
+      "round": 14,
+      "away": "ax",
+      "home": "crown",
+      "venue": "비어스",
+      "awayScore": 13,
+      "homeScore": 2
+    },
+    {
+      "round": 14,
+      "away": "naver",
+      "home": "tva",
+      "venue": "시관국",
+      "awayScore": 6,
+      "homeScore": 3
+    },
+    {
+      "round": 14,
+      "away": "sb",
+      "home": "rode",
+      "venue": "에너하임",
+      "awayScore": 4,
+      "homeScore": 8
+    },
+    {
+      "round": 14,
+      "away": "gs",
+      "home": "nxt",
+      "venue": "넥스트",
+      "awayScore": 6,
+      "homeScore": 3
+    },
+    {
+      "round": 14,
+      "away": "ul",
+      "home": "swings",
+      "venue": "성남",
+      "awayScore": 5,
+      "homeScore": 0
+    },
+    {
+      "round": 15,
+      "away": "ax",
+      "home": "naver",
+      "venue": "판교",
+      "awayScore": 6,
+      "homeScore": 8
+    },
+    {
+      "round": 15,
+      "away": "crown",
+      "home": "rode",
+      "venue": "에너하임",
+      "awayScore": 8,
+      "homeScore": 1
+    },
+    {
+      "round": 15,
+      "away": "gs",
+      "home": "tva",
+      "venue": "시관국",
+      "awayScore": 8,
+      "homeScore": 3
+    },
+    {
+      "round": 15,
+      "away": "sb",
+      "home": "ul",
+      "venue": "스미이치",
+      "awayScore": 1,
+      "homeScore": 7
+    },
+    {
+      "round": 15,
+      "away": "swings",
+      "home": "nxt",
+      "venue": "넥스트",
+      "awayScore": 5,
+      "homeScore": 1
+    },
+    {
+      "round": 16,
+      "away": "ax",
+      "home": "naver",
+      "venue": "판교",
+      "awayScore": 5,
+      "homeScore": 7
+    },
+    {
+      "round": 16,
+      "away": "crown",
+      "home": "rode",
+      "venue": "에너하임",
+      "awayScore": 3,
+      "homeScore": 1
+    },
+    {
+      "round": 16,
+      "away": "gs",
+      "home": "tva",
+      "venue": "시관국",
+      "awayScore": 4,
+      "homeScore": 0
+    },
+    {
+      "round": 16,
+      "away": "sb",
+      "home": "ul",
+      "venue": "스미이치",
+      "awayScore": 7,
+      "homeScore": 1
+    },
+    {
+      "round": 16,
+      "away": "swings",
+      "home": "nxt",
+      "venue": "넥스트",
+      "awayScore": 6,
+      "homeScore": 5
+    },
+    {
+      "round": 17,
+      "away": "rode",
+      "home": "ax",
+      "venue": "청운",
+      "awayScore": 2,
+      "homeScore": 4
+    },
+    {
+      "round": 17,
+      "away": "naver",
+      "home": "gs",
+      "venue": "서울",
+      "awayScore": 9,
+      "homeScore": 5
+    },
+    {
+      "round": 17,
+      "away": "crown",
+      "home": "ul",
+      "venue": "스미이치",
+      "awayScore": 3,
+      "homeScore": 5
+    },
+    {
+      "round": 17,
+      "away": "tva",
+      "home": "swings",
+      "venue": "성남",
+      "awayScore": 4,
+      "homeScore": 0
+    },
+    {
+      "round": 17,
+      "away": "nxt",
+      "home": "sb",
+      "venue": "정릉",
+      "awayScore": 1,
+      "homeScore": 2
+    },
+    {
+      "round": 18,
+      "away": "rode",
+      "home": "ax",
+      "venue": "청운",
+      "awayScore": 1,
+      "homeScore": 0
+    },
+    {
+      "round": 18,
+      "away": "naver",
+      "home": "gs",
+      "venue": "서울",
+      "awayScore": 4,
+      "homeScore": 1
+    },
+    {
+      "round": 18,
+      "away": "crown",
+      "home": "ul",
+      "venue": "스미이치",
+      "awayScore": 3,
+      "homeScore": 5
+    },
+    {
+      "round": 18,
+      "away": "tva",
+      "home": "swings",
+      "venue": "성남",
+      "awayScore": 2,
+      "homeScore": 0
+    },
+    {
+      "round": 18,
+      "away": "nxt",
+      "home": "sb",
+      "venue": "정릉",
+      "awayScore": 8,
+      "homeScore": 3
+    },
+    {
+      "round": 19,
+      "away": "gs",
+      "home": "ax",
+      "venue": "청운",
+      "awayScore": 0,
+      "homeScore": 5
+    },
+    {
+      "round": 19,
+      "away": "ul",
+      "home": "rode",
+      "venue": "에너하임",
+      "awayScore": 4,
+      "homeScore": 5
+    },
+    {
+      "round": 19,
+      "away": "swings",
+      "home": "naver",
+      "venue": "판교",
+      "awayScore": 2,
+      "homeScore": 8
+    },
+    {
+      "round": 19,
+      "away": "nxt",
+      "home": "crown",
+      "venue": "비어스",
+      "awayScore": 7,
+      "homeScore": 1
+    },
+    {
+      "round": 19,
+      "away": "sb",
+      "home": "tva",
+      "venue": "시관국",
+      "awayScore": 4,
+      "homeScore": 3
+    },
+    {
+      "round": 20,
+      "away": "gs",
+      "home": "ax",
+      "venue": "청운",
+      "awayScore": 8,
+      "homeScore": 3
+    },
+    {
+      "round": 20,
+      "away": "ul",
+      "home": "rode",
+      "venue": "에너하임",
+      "awayScore": 13,
+      "homeScore": 5
+    },
+    {
+      "round": 20,
+      "away": "swings",
+      "home": "naver",
+      "venue": "판교",
+      "awayScore": 8,
+      "homeScore": 7
+    },
+    {
+      "round": 20,
+      "away": "nxt",
+      "home": "crown",
+      "venue": "비어스",
+      "awayScore": 1,
+      "homeScore": 4
+    },
+    {
+      "round": 20,
+      "away": "sb",
+      "home": "tva",
+      "venue": "시관국",
+      "awayScore": 0,
+      "homeScore": 4
+    },
+    {
+      "round": 21,
+      "away": "ax",
+      "home": "ul",
+      "venue": "스미이치",
+      "awayScore": 2,
+      "homeScore": 3
+    },
+    {
+      "round": 21,
+      "away": "swings",
+      "home": "gs",
+      "venue": "서울",
+      "awayScore": 3,
+      "homeScore": 0
+    },
+    {
+      "round": 21,
+      "away": "rode",
+      "home": "nxt",
+      "venue": "넥스트",
+      "awayScore": 8,
+      "homeScore": 6
+    },
+    {
+      "round": 21,
+      "away": "naver",
+      "home": "sb",
+      "venue": "정릉",
+      "awayScore": 5,
+      "homeScore": 2
+    },
+    {
+      "round": 21,
+      "away": "crown",
+      "home": "tva",
+      "venue": "시관국",
+      "awayScore": 11,
+      "homeScore": 1
+    },
+    {
+      "round": 22,
+      "away": "ax",
+      "home": "ul",
+      "venue": "스미이치",
+      "awayScore": 5,
+      "homeScore": 4
+    },
+    {
+      "round": 22,
+      "away": "swings",
+      "home": "gs",
+      "venue": "서울",
+      "awayScore": 4,
+      "homeScore": 5
+    },
+    {
+      "round": 22,
+      "away": "rode",
+      "home": "nxt",
+      "venue": "넥스트",
+      "awayScore": 11,
+      "homeScore": 0
+    },
+    {
+      "round": 22,
+      "away": "naver",
+      "home": "sb",
+      "venue": "정릉",
+      "awayScore": 6,
+      "homeScore": 7
+    },
+    {
+      "round": 22,
+      "away": "crown",
+      "home": "tva",
+      "venue": "시관국",
+      "awayScore": 0,
+      "homeScore": 1
+    },
+    {
+      "round": 23,
+      "away": "ax",
+      "home": "swings",
+      "venue": "성남",
+      "awayScore": 3,
+      "homeScore": 4
+    },
+    {
+      "round": 23,
+      "away": "ul",
+      "home": "nxt",
+      "venue": "넥스트",
+      "awayScore": 2,
+      "homeScore": 0
+    },
+    {
+      "round": 23,
+      "away": "gs",
+      "home": "sb",
+      "venue": "정릉",
+      "awayScore": 1,
+      "homeScore": 5
+    },
+    {
+      "round": 23,
+      "away": "tva",
+      "home": "rode",
+      "venue": "에너하임",
+      "awayScore": 13,
+      "homeScore": 5
+    },
+    {
+      "round": 23,
+      "away": "crown",
+      "home": "naver",
+      "venue": "판교",
+      "awayScore": 5,
+      "homeScore": 1
+    },
+    {
+      "round": 24,
+      "away": "ax",
+      "home": "swings",
+      "venue": "성남",
+      "awayScore": 4,
+      "homeScore": 2
+    },
+    {
+      "round": 24,
+      "away": "ul",
+      "home": "nxt",
+      "venue": "넥스트",
+      "awayScore": 1,
+      "homeScore": 5
+    },
+    {
+      "round": 24,
+      "away": "gs",
+      "home": "sb",
+      "venue": "정릉",
+      "awayScore": 5,
+      "homeScore": 8
+    },
+    {
+      "round": 24,
+      "away": "tva",
+      "home": "rode",
+      "venue": "에너하임",
+      "awayScore": 4,
+      "homeScore": 5
+    },
+    {
+      "round": 24,
+      "away": "crown",
+      "home": "naver",
+      "venue": "판교",
+      "awayScore": 0,
+      "homeScore": 2
+    },
+    {
+      "round": 25,
+      "away": "nxt",
+      "home": "ax",
+      "venue": "청운",
+      "awayScore": 7,
+      "homeScore": 2
+    },
+    {
+      "round": 25,
+      "away": "sb",
+      "home": "swings",
+      "venue": "성남",
+      "awayScore": 3,
+      "homeScore": 4
+    },
+    {
+      "round": 25,
+      "away": "tva",
+      "home": "ul",
+      "venue": "스미이치",
+      "awayScore": 4,
+      "homeScore": 2
+    },
+    {
+      "round": 25,
+      "away": "gs",
+      "home": "crown",
+      "venue": "비어스",
+      "awayScore": 2,
+      "homeScore": 1
+    },
+    {
+      "round": 25,
+      "away": "rode",
+      "home": "naver",
+      "venue": "판교",
+      "awayScore": 5,
+      "homeScore": 6
+    },
+    {
+      "round": 26,
+      "away": "nxt",
+      "home": "ax",
+      "venue": "청운",
+      "awayScore": 2,
+      "homeScore": 4
+    },
+    {
+      "round": 26,
+      "away": "sb",
+      "home": "swings",
+      "venue": "성남",
+      "awayScore": 3,
+      "homeScore": 4
+    },
+    {
+      "round": 26,
+      "away": "tva",
+      "home": "ul",
+      "venue": "스미이치",
+      "awayScore": 5,
+      "homeScore": 0
+    },
+    {
+      "round": 26,
+      "away": "gs",
+      "home": "crown",
+      "venue": "비어스",
+      "awayScore": 4,
+      "homeScore": 3
+    },
+    {
+      "round": 26,
+      "away": "rode",
+      "home": "naver",
+      "venue": "판교",
+      "awayScore": 4,
+      "homeScore": 2
+    },
+    {
+      "round": 27,
+      "away": "sb",
+      "home": "ax",
+      "venue": "청운",
+      "awayScore": 1,
+      "homeScore": 5
+    },
+    {
+      "round": 27,
+      "away": "nxt",
+      "home": "tva",
+      "venue": "시관국",
+      "awayScore": 4,
+      "homeScore": 9
+    },
+    {
+      "round": 27,
+      "away": "swings",
+      "home": "crown",
+      "venue": "비어스",
+      "awayScore": 4,
+      "homeScore": 6
+    },
+    {
+      "round": 27,
+      "away": "ul",
+      "home": "naver",
+      "venue": "판교",
+      "awayScore": 7,
+      "homeScore": 4
+    },
+    {
+      "round": 27,
+      "away": "rode",
+      "home": "gs",
+      "venue": "서울",
+      "awayScore": 5,
+      "homeScore": 6
+    },
+    {
+      "round": 28,
+      "away": "sb",
+      "home": "ax",
+      "venue": "청운",
+      "awayScore": 4,
+      "homeScore": 3
+    },
+    {
+      "round": 28,
+      "away": "nxt",
+      "home": "tva",
+      "venue": "시관국",
+      "awayScore": 5,
+      "homeScore": 1
+    },
+    {
+      "round": 28,
+      "away": "swings",
+      "home": "crown",
+      "venue": "비어스",
+      "awayScore": 0,
+      "homeScore": 4
+    },
+    {
+      "round": 28,
+      "away": "ul",
+      "home": "naver",
+      "venue": "판교",
+      "awayScore": 5,
+      "homeScore": 2
+    },
+    {
+      "round": 28,
+      "away": "rode",
+      "home": "gs",
+      "venue": "서울",
+      "awayScore": 5,
+      "homeScore": 2
+    },
+    {
+      "round": 29,
+      "away": "ax",
+      "home": "tva",
+      "venue": "시관국",
+      "awayScore": 6,
+      "homeScore": 1
+    },
+    {
+      "round": 29,
+      "away": "crown",
+      "home": "sb",
+      "venue": "정릉",
+      "awayScore": 0,
+      "homeScore": 4
+    },
+    {
+      "round": 29,
+      "away": "naver",
+      "home": "nxt",
+      "venue": "넥스트",
+      "awayScore": 6,
+      "homeScore": 1
+    },
+    {
+      "round": 29,
+      "away": "rode",
+      "home": "swings",
+      "venue": "성남",
+      "awayScore": 5,
+      "homeScore": 1
+    },
+    {
+      "round": 29,
+      "away": "gs",
+      "home": "ul",
+      "venue": "스미이치",
+      "awayScore": 0,
+      "homeScore": 4
+    },
+    {
+      "round": 30,
+      "away": "ax",
+      "home": "tva",
+      "venue": "시관국",
+      "awayScore": 1,
+      "homeScore": 2
+    },
+    {
+      "round": 30,
+      "away": "crown",
+      "home": "sb",
+      "venue": "정릉",
+      "awayScore": 7,
+      "homeScore": 9
+    },
+    {
+      "round": 30,
+      "away": "naver",
+      "home": "nxt",
+      "venue": "넥스트",
+      "awayScore": 2,
+      "homeScore": 1
+    },
+    {
+      "round": 30,
+      "away": "rode",
+      "home": "swings",
+      "venue": "성남",
+      "awayScore": 6,
+      "homeScore": 1
+    },
+    {
+      "round": 30,
+      "away": "gs",
+      "home": "ul",
+      "venue": "스미이치",
+      "awayScore": 1,
+      "homeScore": 4
+    },
+    {
+      "round": 31,
+      "away": "crown",
+      "home": "ax",
+      "venue": "청운",
+      "awayScore": 6,
+      "homeScore": 3
+    },
+    {
+      "round": 31,
+      "away": "tva",
+      "home": "naver",
+      "venue": "판교",
+      "awayScore": 6,
+      "homeScore": 7
+    },
+    {
+      "round": 31,
+      "away": "rode",
+      "home": "sb",
+      "venue": "정릉",
+      "awayScore": 3,
+      "homeScore": 2
+    },
+    {
+      "round": 31,
+      "away": "nxt",
+      "home": "gs",
+      "venue": "서울",
+      "awayScore": 0,
+      "homeScore": 2
+    },
+    {
+      "round": 31,
+      "away": "swings",
+      "home": "ul",
+      "venue": "스미이치",
+      "awayScore": 2,
+      "homeScore": 5
+    },
+    {
+      "round": 32,
+      "away": "crown",
+      "home": "ax",
+      "venue": "청운",
+      "awayScore": 9,
+      "homeScore": 4
+    },
+    {
+      "round": 32,
+      "away": "tva",
+      "home": "naver",
+      "venue": "판교",
+      "awayScore": 9,
+      "homeScore": 4
+    },
+    {
+      "round": 32,
+      "away": "rode",
+      "home": "sb",
+      "venue": "정릉",
+      "awayScore": 1,
+      "homeScore": 3
+    },
+    {
+      "round": 32,
+      "away": "nxt",
+      "home": "gs",
+      "venue": "서울",
+      "awayScore": 2,
+      "homeScore": 6
+    },
+    {
+      "round": 32,
+      "away": "swings",
+      "home": "ul",
+      "venue": "스미이치",
+      "awayScore": 0,
+      "homeScore": 4
+    },
+    {
+      "round": 33,
+      "away": "naver",
+      "home": "ax",
+      "venue": "청운",
+      "awayScore": 2,
+      "homeScore": 3
+    },
+    {
+      "round": 33,
+      "away": "rode",
+      "home": "crown",
+      "venue": "비어스",
+      "awayScore": 6,
+      "homeScore": 7
+    },
+    {
+      "round": 33,
+      "away": "tva",
+      "home": "gs",
+      "venue": "서울",
+      "awayScore": 5,
+      "homeScore": 2
+    },
+    {
+      "round": 33,
+      "away": "ul",
+      "home": "sb",
+      "venue": "정릉",
+      "awayScore": 3,
+      "homeScore": 4
+    },
+    {
+      "round": 33,
+      "away": "nxt",
+      "home": "swings",
+      "venue": "성남",
+      "awayScore": 5,
+      "homeScore": 3
+    },
+    {
+      "round": 34,
+      "away": "naver",
+      "home": "ax",
+      "venue": "청운",
+      "awayScore": 3,
+      "homeScore": 6
+    },
+    {
+      "round": 34,
+      "away": "rode",
+      "home": "crown",
+      "venue": "비어스",
+      "awayScore": 6,
+      "homeScore": 1
+    },
+    {
+      "round": 34,
+      "away": "tva",
+      "home": "gs",
+      "venue": "서울",
+      "awayScore": 3,
+      "homeScore": 4
+    },
+    {
+      "round": 34,
+      "away": "ul",
+      "home": "sb",
+      "venue": "정릉",
+      "awayScore": 2,
+      "homeScore": 5
+    },
+    {
+      "round": 34,
+      "away": "nxt",
+      "home": "swings",
+      "venue": "성남",
+      "awayScore": 6,
+      "homeScore": 3
+    },
+    {
+      "round": 35,
+      "away": "ax",
+      "home": "rode",
+      "venue": "에너하임",
+      "awayScore": 3,
+      "homeScore": 6
+    },
+    {
+      "round": 35,
+      "away": "gs",
+      "home": "naver",
+      "venue": "판교",
+      "awayScore": 1,
+      "homeScore": 7
+    },
+    {
+      "round": 35,
+      "away": "ul",
+      "home": "crown",
+      "venue": "비어스",
+      "awayScore": 4,
+      "homeScore": 15
+    },
+    {
+      "round": 35,
+      "away": "swings",
+      "home": "tva",
+      "venue": "시관국",
+      "awayScore": 4,
+      "homeScore": 1
+    },
+    {
+      "round": 35,
+      "away": "sb",
+      "home": "nxt",
+      "venue": "넥스트",
+      "awayScore": 7,
+      "homeScore": 1
+    },
+    {
+      "round": 36,
+      "away": "ax",
+      "home": "rode",
+      "venue": "에너하임",
+      "awayScore": 5,
+      "homeScore": 7
+    },
+    {
+      "round": 36,
+      "away": "gs",
+      "home": "naver",
+      "venue": "판교",
+      "awayScore": 5,
+      "homeScore": 4
+    },
+    {
+      "round": 36,
+      "away": "ul",
+      "home": "crown",
+      "venue": "비어스",
+      "awayScore": 4,
+      "homeScore": 2
+    },
+    {
+      "round": 36,
+      "away": "swings",
+      "home": "tva",
+      "venue": "시관국",
+      "awayScore": 4,
+      "homeScore": 5
+    },
+    {
+      "round": 36,
+      "away": "sb",
+      "home": "nxt",
+      "venue": "넥스트",
+      "awayScore": 5,
+      "homeScore": 7
+    }
+  ],
+  "standings": [
+    {
+      "rank": 1.0,
+      "team": "TVA 타임스",
+      "games": 36,
+      "pct": ".667",
+      "gb": 0,
+      "wins": 24.0,
+      "losses": 12.0,
+      "draws": 0.0,
+      "streak": "1승",
+      "runs": 142,
+      "allowed": 112,
+      "ps": "100.0%",
+      "id": "tva",
+      "final": 3
+    },
+    {
+      "rank": 2.0,
+      "team": "UL 스미이치몬즈",
+      "games": 36,
+      "pct": ".583",
+      "gb": 3,
+      "wins": 21.0,
+      "losses": 15.0,
+      "draws": 0.0,
+      "streak": "1승",
+      "runs": 129,
+      "allowed": 129,
+      "ps": "100.0%",
+      "id": "ul",
+      "final": 4
+    },
+    {
+      "rank": 3.0,
+      "team": "로데 핑거팁스",
+      "games": 36,
+      "pct": ".556",
+      "gb": 4,
+      "wins": 20.0,
+      "losses": 16.0,
+      "draws": 0.0,
+      "streak": "1승",
+      "runs": 154,
+      "allowed": 143,
+      "ps": "100.0%",
+      "id": "rode",
+      "final": 5
+    },
+    {
+      "rank": 4.0,
+      "team": "네이버 가디언즈",
+      "games": 36,
+      "pct": ".528",
+      "gb": 5,
+      "wins": 19.0,
+      "losses": 17.0,
+      "draws": 0.0,
+      "streak": "1패",
+      "runs": 158,
+      "allowed": 149,
+      "ps": "100.0%",
+      "id": "naver",
+      "final": 6
+    },
+    {
+      "rank": 5.0,
+      "team": "크라운 비어스",
+      "games": 36,
+      "pct": ".500",
+      "gb": 6,
+      "wins": 18.0,
+      "losses": 18.0,
+      "draws": 0.0,
+      "streak": "1승",
+      "runs": 144,
+      "allowed": 148,
+      "ps": "100.0%",
+      "id": "crown",
+      "final": 1
+    },
+    {
+      "rank": 6.0,
+      "team": "SB 트리아나",
+      "games": 36,
+      "pct": ".500",
+      "gb": 6,
+      "wins": 18.0,
+      "losses": 18.0,
+      "draws": 0.0,
+      "streak": "3승",
+      "runs": 153,
+      "allowed": 144,
+      "ps": "100.0%",
+      "id": "sb",
+      "final": 2
+    },
+    {
+      "rank": 7.0,
+      "team": "방망이 스윙스",
+      "games": 36,
+      "pct": ".472",
+      "gb": 7,
+      "wins": 17.0,
+      "losses": 19.0,
+      "draws": 0.0,
+      "streak": "1패",
+      "runs": 118,
+      "allowed": 133,
+      "ps": "0.0%",
+      "id": "swings",
+      "final": 7
+    },
+    {
+      "rank": 8.0,
+      "team": "AX 위너스",
+      "games": 36,
+      "pct": ".444",
+      "gb": 8,
+      "wins": 16.0,
+      "losses": 20.0,
+      "draws": 0.0,
+      "streak": "2패",
+      "runs": 149,
+      "allowed": 149,
+      "ps": "0.0%",
+      "id": "ax",
+      "final": 8
+    },
+    {
+      "rank": 9.0,
+      "team": "GS 브레이커스",
+      "games": 36,
+      "pct": ".417",
+      "gb": 9,
+      "wins": 15.0,
+      "losses": 21.0,
+      "draws": 0.0,
+      "streak": "1승",
+      "runs": 120,
+      "allowed": 156,
+      "ps": "0.0%",
+      "id": "gs",
+      "final": 9
+    },
+    {
+      "rank": 10.0,
+      "team": "NXT 나이츠",
+      "games": 36,
+      "pct": ".333",
+      "gb": 12,
+      "wins": 12.0,
+      "losses": 24.0,
+      "draws": 0.0,
+      "streak": "2승",
+      "runs": 114,
+      "allowed": 152,
+      "ps": "0.0%",
+      "id": "nxt",
+      "final": 10
+    }
+  ],
+  "series": [
+    {
+      "title": "6강 플레이오프 MATCH 1",
+      "winner": "sb",
+      "loser": "rode",
+      "mvp": "천저빈 (SS)",
+      "games": [
+        {
+          "round": 1,
+          "away": "sb",
+          "awayScore": 7,
+          "homeScore": 2,
+          "home": "rode",
+          "venue": "에너하임"
+        },
+        {
+          "round": 2,
+          "away": "sb",
+          "awayScore": 4,
+          "homeScore": 7,
+          "home": "rode",
+          "venue": "에너하임"
+        },
+        {
+          "round": 3,
+          "away": "rode",
+          "awayScore": 4,
+          "homeScore": 3,
+          "home": "sb",
+          "venue": "정릉"
+        },
+        {
+          "round": 4,
+          "away": "rode",
+          "awayScore": 3,
+          "homeScore": 4,
+          "home": "sb",
+          "venue": "정릉"
+        },
+        {
+          "round": 5,
+          "away": "sb",
+          "awayScore": 5,
+          "homeScore": 1,
+          "home": "rode",
+          "venue": "에너하임"
+        }
+      ],
+      "wins": 3,
+      "losses": 2
+    },
+    {
+      "title": "6강 플레이오프 MATCH 2",
+      "winner": "crown",
+      "loser": "naver",
+      "mvp": "송민재 (2B)",
+      "games": [
+        {
+          "round": 1,
+          "away": "crown",
+          "awayScore": 6,
+          "homeScore": 4,
+          "home": "naver",
+          "venue": "판교"
+        },
+        {
+          "round": 2,
+          "away": "crown",
+          "awayScore": 0,
+          "homeScore": 5,
+          "home": "naver",
+          "venue": "판교"
+        },
+        {
+          "round": 3,
+          "away": "naver",
+          "awayScore": 3,
+          "homeScore": 4,
+          "home": "crown",
+          "venue": "비어스"
+        },
+        {
+          "round": 4,
+          "away": "naver",
+          "awayScore": 1,
+          "homeScore": 3,
+          "home": "crown",
+          "venue": "비어스"
+        }
+      ],
+      "wins": 3,
+      "losses": 1
+    },
+    {
+      "title": "4강 플레이오프 MATCH 1",
+      "winner": "sb",
+      "loser": "ul",
+      "mvp": "김이안 (LF)",
+      "games": [
+        {
+          "round": 1,
+          "away": "sb",
+          "awayScore": 5,
+          "homeScore": 2,
+          "home": "ul",
+          "venue": "스미이치"
+        },
+        {
+          "round": 2,
+          "away": "sb",
+          "awayScore": 0,
+          "homeScore": 6,
+          "home": "ul",
+          "venue": "스미이치"
+        },
+        {
+          "round": 3,
+          "away": "ul",
+          "awayScore": 2,
+          "homeScore": 1,
+          "home": "sb",
+          "venue": "정릉"
+        },
+        {
+          "round": 4,
+          "away": "ul",
+          "awayScore": 2,
+          "homeScore": 3,
+          "home": "sb",
+          "venue": "정릉"
+        },
+        {
+          "round": 5,
+          "away": "sb",
+          "awayScore": 2,
+          "homeScore": 1,
+          "home": "ul",
+          "venue": "스미이치"
+        }
+      ],
+      "wins": 3,
+      "losses": 2
+    },
+    {
+      "title": "4강 플레이오프 MATCH 2",
+      "winner": "crown",
+      "loser": "tva",
+      "mvp": "정준서 (2B)",
+      "games": [
+        {
+          "round": 1,
+          "away": "crown",
+          "awayScore": 12,
+          "homeScore": 5,
+          "home": "tva",
+          "venue": "시관국"
+        },
+        {
+          "round": 2,
+          "away": "crown",
+          "awayScore": 1,
+          "homeScore": 5,
+          "home": "tva",
+          "venue": "시관국"
+        },
+        {
+          "round": 3,
+          "away": "tva",
+          "awayScore": 6,
+          "homeScore": 1,
+          "home": "crown",
+          "venue": "비어스"
+        },
+        {
+          "round": 4,
+          "away": "tva",
+          "awayScore": 0,
+          "homeScore": 6,
+          "home": "crown",
+          "venue": "비어스"
+        },
+        {
+          "round": 5,
+          "away": "crown",
+          "awayScore": 9,
+          "homeScore": 3,
+          "home": "tva",
+          "venue": "시관국"
+        }
+      ],
+      "wins": 3,
+      "losses": 2
+    },
+    {
+      "title": "카프시리즈",
+      "winner": "crown",
+      "loser": "sb",
+      "mvp": "염가형 (C)",
+      "games": [
+        {
+          "round": 1,
+          "away": "sb",
+          "awayScore": 0,
+          "homeScore": 1,
+          "home": "crown",
+          "venue": "비어스"
+        },
+        {
+          "round": 2,
+          "away": "sb",
+          "awayScore": 4,
+          "homeScore": 5,
+          "home": "crown",
+          "venue": "비어스"
+        },
+        {
+          "round": 3,
+          "away": "crown",
+          "awayScore": 3,
+          "homeScore": 4,
+          "home": "sb",
+          "venue": "정릉"
+        },
+        {
+          "round": 4,
+          "away": "crown",
+          "awayScore": 9,
+          "homeScore": 3,
+          "home": "sb",
+          "venue": "정릉"
+        },
+        {
+          "round": 5,
+          "away": "crown",
+          "awayScore": 6,
+          "homeScore": 5,
+          "home": "sb",
+          "venue": "정릉"
+        }
+      ],
+      "wins": 4,
+      "losses": 1
+    }
+  ]
+}

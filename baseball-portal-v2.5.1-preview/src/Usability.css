@@ -1,0 +1,32 @@
+/* v2.4.2 — scoped presentation rules; no changes to record aggregation. */
+.portal .rec-table {border-collapse:separate;border-spacing:0;--rank-width:58px;}
+.portal .rec-table .rec-rank-fixed {position:sticky;left:0;z-index:2;box-sizing:border-box;width:var(--rank-width);min-width:var(--rank-width);max-width:var(--rank-width);padding-inline:6px;text-align:center;background:#fff;}
+.portal .rec-table .rec-name-fixed {position:sticky;left:var(--rank-width);z-index:2;background:#fff;box-shadow:3px 0 5px #17243a12;}
+.portal .rec-table thead .rec-rank-fixed,.portal .rec-table thead .rec-name-fixed {z-index:3;background:#eef2f6;}
+.portal .rec-table tbody tr:hover td {background:#f5f8fc;}
+.portal .rec-table tbody tr:hover .rec-selected {background:#e6effe;}
+.portal .rec-name-fixed strong {white-space:normal;overflow-wrap:anywhere;display:block;min-width:92px;max-width:155px;}
+.portal .ui-scroll-note {color:var(--muted);font-size:12px;padding:8px 16px 0;}
+.portal .player-profile .profile-data-table {border-collapse:separate;border-spacing:0;}
+.portal .player-profile .profile-data-table tr>:first-child {position:sticky;left:0;background:#fff;z-index:1;box-shadow:3px 0 5px #17243a12;}
+.portal .player-profile .profile-data-table thead tr>:first-child {background:#eef2f6;z-index:2;}
+.portal .player-profile .career-total td {font-weight:800;background:#eaf0f8;border-top:2px solid #bac8da;}
+.portal .player-profile .career-total td:first-child {background:#eaf0f8;}
+.portal .player-facts dd {font-size:15px;line-height:1.45;}
+.portal .player-content h3 {border-left:3px solid var(--player-color);padding-left:10px;}
+.portal .player-record-filters {background:#f7f9fc;border:1px solid #e2e8f0;border-radius:7px;}
+.portal .player-card-info span {line-height:1.5;}
+.portal .club-section {line-height:1.55;}
+.portal .game-state {display:block;font-size:10px;color:var(--muted);font-weight:600;margin-bottom:3px;}
+.portal .game-table .result {font-variant-numeric:tabular-nums;}
+.portal .rec-tools input:focus,.portal .player-roster input:focus {border-color:var(--header);}
+@media(max-width:760px){
+ .portal .rec-table {--rank-width:43px;}
+ .portal .rec-name-fixed strong {min-width:74px;max-width:106px;}
+ .portal .rec-team-table .rec-name-fixed .rec-team {max-width:145px;white-space:normal;}
+ .portal .player-profile .profile-data-table tr>:first-child {max-width:110px;white-space:normal;}
+ .portal .player-facts dd {font-size:14px;}
+ .portal .ui-scroll-note {padding-inline:12px;}
+}
+
+.sync-notice{font-size:12px;color:inherit;opacity:.8;margin:6px 0 10px;line-height:1.5}
