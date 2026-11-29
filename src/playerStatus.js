@@ -5,6 +5,7 @@ const leagueOf=r=>r.season.startsWith('cbo')?'CBO':'VBO';
 export function moveIdentity(r,teamId){
  const from=teamId(r.from),to=teamId(r.to),team=r.name==='박건우'&&isCboTeam(from)?from:to||from;
  const name=identityName(r.name,team,leagueOf(r));
+ if(name==='홍성민'&&!team&&r.season==='cbo2'&&r.date==='26.11.25'&&clean(r.type)==='군보류')return {name,from:'naver',to:undefined,fixed:'홍성민|naver'};
  return {name,from,to,fixed:fixedIdentityKey(name,team,r.season,undefined,leagueOf(r))};
 }
 export function dedupeMoves(rows,teamId,preferred='VBO'){

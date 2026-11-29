@@ -26,10 +26,10 @@ export function buildEntries(players,content,moveSeasons,teamId,playerMoves,isRe
   if(!team&&m.season==='cbo2'&&m.date==='26.11.25'&&militarySeed.has(name))team='naver';
   if(!team){const found=new Set(candidates.flatMap(([,p])=>[...p.rosters,...p.records].filter(r=>String(r.season).startsWith(m.season.slice(0,3))).map(r=>r.latestTeam||r.team)).filter(t=>entryTeams.includes(t)));if(found.size===1)team=[...found][0];}
   if(!team||!entryTeams.includes(team))continue;
-  const matches=candidates.filter(([id,p])=>(groups[team]||[]).some(r=>r.id===id)||[...p.rosters,...p.records].some(r=>(r.latestTeam||r.team)===team));
-  if(matches.length>1||(!matches.length&&candidates.length))continue;
+  const matches=candidates.filter(([id,p])=>!(name==='홍성민'&&team==='naver'&&p.identityKey!=='홍성민|naver')).filter(([id,p])=>(groups[team]||[]).some(r=>r.id===id)||[...p.rosters,...p.records].some(r=>(r.latestTeam||r.team)===team));
+  if(matches.length>1||(!matches.length&&candidates.length&&!(name==='홍성민'&&team==='naver')))continue;
   let [id,p]=matches[0]||[];if(!id){id='NEW:'+encodeURIComponent(name+'|'+team);p={name,identityKey:name+'|'+team,rosters:[],records:[],awards:[]};}
-  const later=events.find(x=>x.name===name&&x.season.slice(0,3)===m.season.slice(0,3)&&(!teamId(x.to)&&!teamId(x.from)||[teamId(x.to),teamId(x.from)].includes(team)));
+  const later=events.find(x=>x.name===name&&x.season.slice(0,3)===m.season.slice(0,3)&&([teamId(x.to),teamId(x.from)].includes(team)||(!teamId(x.to)&&!teamId(x.from)&&(name!=='홍성민'||(x===m&&team==='naver')))));
   if(clean(later?.type)!=='군보류'||p.adminStatus==='은퇴')continue;
   profiles[id]=p;
   const old=(groups[team]||[]).find(r=>r.id===id);const source=[...p.rosters,...p.records].filter(r=>(r.latestTeam||r.team)===team).at(-1);

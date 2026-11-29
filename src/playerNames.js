@@ -11,6 +11,9 @@ export const previousName=name=>({'백예찬':'하예찬','엄':'박건우'})[na
 // The 로데 players with the same names are distinct.
 // Confirmed distinct 박성훈 identities: historical VBO 2B/3B vs current KS/NXT 1B.
 export const fixedIdentityKey=(name,team,season,position,league)=>{
+ // Keep the existing Hanjin ID; Naver military player has a separate identity.
+ if(name==='홍성민'&&team==='naver')return '홍성민|naver';
+ if(name==='홍성민'&&team==='hanjin')return '홍성민';
  if(canonicalName(name)==='탐슨')return (team&&team!=='transfer'?isCboTeam(team):String(season||'').startsWith('cbo')||league==='CBO')?'탐슨|cbo':'탐슨';
  if(name==='박성훈'){
   if(String(season||'').startsWith('cbo')||isCboTeam(team)||league==='CBO')return '박성훈|current';
