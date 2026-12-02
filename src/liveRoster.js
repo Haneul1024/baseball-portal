@@ -27,7 +27,11 @@ function merge(){
  if(rows.some(r=>r.name==='홍삼각'&&identityTeam(r.team)==='ks'))rows=rows.filter(r=>!(r.name==='홍삼각'&&identityTeam(r.team)==='dmrt'));
  for(const r of rows){if(!teamsByName.has(r.name))teamsByName.set(r.name,new Set());teamsByName.get(r.name).add(identityTeam(r.team))}
  for(const [name,teams] of teamsByName)if(teams.size>1&&!['홍삼각','최동빈','이종빈','백예찬','엄','박준우','이선우','박성훈'].includes(name))conflicts.add(name);
- const keyFor=(name,team,season,position)=>fixedIdentityKey(name,team,season,position)??(conflicts.has(name)?name+'|'+(identityTeam(team)||'unresolved'):name);
+ const registeredKey=(name,team)=>{const scoped=name+'|'+(identityTeam(team)||'unresolved');return Object.hasOwn(registry,scoped)?scoped:Object.hasOwn(registry,name)?name:null};
+ const keyFor=(name,team,season,position)=>fixedIdentityKey(name,team,season,position)??registeredKey(name,team)??(conflicts.has(name)?name+'|'+(identityTeam(team)||'unresolved'):name);
+ // A live roster conflict must not split an established identity. Explicit fixed
+ // identities and registered scoped keys still take precedence.
+ for(const name of [...conflicts])if(Object.hasOwn(registry,name)&&!base.conflicts.includes(name))conflicts.delete(name);
  const profiles=Object.create(null);
  for(const [id,p] of Object.entries(base.profiles))profiles[id]={...p,rosters:p.rosters.filter(r=>r.season!=='vbo5'),records:[...p.records],awards:[...p.awards]};
  const ensure=(id,name)=>profiles[id]||(profiles[id]={name,rosters:[],records:[],awards:[]});
@@ -37,7 +41,11 @@ function merge(){
  for(const [id,p] of Object.entries(profiles)){p.rosters.push(...(p.recordAffiliations||[]).filter(r=>!['vbo5','cbo2'].includes(r.season)).map(r=>({...r,id,development:false,salary:null})));p.recordAffiliations=(p.recordAffiliations||[]).filter(r=>['vbo5','cbo2'].includes(r.season));}
  const ids=Object.fromEntries(Object.keys(profiles).map(k=>[k,registry[k]||'NEW:'+encodeURIComponent(k)]));
  const byId=Object.fromEntries(Object.entries(profiles).map(([k,p])=>[ids[k],{...p,identityKey:k,rosters:p.rosters.map(r=>({...r,id:ids[k]}))}]));
- const legacy={...ids};for(const old of ['홍삼각|dmrt','홍삼각|ks','홍삼각|nxt'])legacy[old]=ids['홍삼각'];
+ const legacy={...ids};
+ // Redirect obsolete generated routes without adding duplicate profiles or stats.
+ const aliasTeams=new Set([...rows.map(r=>identityTeam(r.team)),...base.rosters.map(r=>identityTeam(r.team)),'ks','cj','seureopge','nxt','nike','adidas','knightx','unresolved']);
+ for(const [key,id] of Object.entries(ids)){if(!Object.hasOwn(registry,key)||key.includes('|')||Object.keys(registry).some(k=>k.startsWith(key+'|'))||key==='홍성민')continue;for(const team of aliasTeams){if(!team)continue;const scoped=key+'|'+team;if(keyFor(key,team)===key&&!ids[scoped]){legacy[scoped]=id;legacy['NEW:'+encodeURIComponent(scoped)]=id}}}
+ for(const old of ['홍삼각|dmrt','홍삼각|ks','홍삼각|nxt'])legacy[old]=ids['홍삼각'];
  for(const name of ['박준우','이선우']){for(const team of ['ks','nxt','knightx','adidas','nike','seureopge','cj','dmrt','lu','ydp'])legacy[name+'|'+team]=ids[name];for(const team of ['ks','nxt','rode']){const key=fixedIdentityKey(name,team);if(ids[key])legacy['NEW:'+encodeURIComponent(name+'|'+team)]=ids[key];}}
  legacy['탐 슨']=ids['탐슨|cbo'];legacy['탐슨|swings']=ids['탐슨|cbo'];legacy['NEW:'+encodeURIComponent('탐 슨')]=ids['탐슨|cbo'];legacy['NEW:'+encodeURIComponent('탐슨|swings')]=ids['탐슨|cbo'];legacy['탐슨|cj']=ids['탐슨'];legacy['박성훈|ks']=ids['박성훈|current'];legacy['박성훈|nxt']=ids['박성훈|current'];legacy['하예찬']=ids['백예찬'];legacy['박건우|cj']=ids['박건우'];
  const historicalEvidence=Object.entries(profiles).flatMap(([id,p])=>p.rosters.filter(r=>r.recordOnly&&!['vbo5','cbo2'].includes(r.season)&&!base.rosters.some(x=>x.id===id&&x.season===r.season&&x.team===r.team)).map(r=>({...r,id,development:false,salary:null})));
