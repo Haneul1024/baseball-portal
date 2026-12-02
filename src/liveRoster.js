@@ -3,7 +3,7 @@ import vboRecords from './data/vbo-records.json'
 import vbo4Post from './data/vbo4-post.json'
 import {buildEntries} from './entryRoster.mjs'
 import {currentMoves,subscribeMoves,teamId} from './liveMoves.js'
-import {playerMoves,isRetired} from './playerStatus.js'
+import {ownedPlayerMoves,isRetired} from './playerStatus.js'
 import {trackedJson} from './syncActivity.js'
 import {applyAdminExtras} from './adminExtras.mjs'
 import {currentAdminContent,subscribeAdminContent} from './adminContent.js'
@@ -52,7 +52,7 @@ function merge(){
  const all=[...rosters,...base.rosters.filter(r=>r.season!=='vbo5'),...historicalEvidence].map(r=>({...r,id:ids[r.id]||legacy[r.id]||r.id}));
  return {profiles:byId,identityKeys:legacy,conflicts:[...conflicts],rosters:all};
 }
-const makeState=()=>({players:buildEntries(applyAdminExtras(applyIdentityRules(merge(),currentAdminContent().identityRules),currentAdminContent()),currentAdminContent(),currentMoves().seasons,teamId,playerMoves,isRetired),status:sources.vbo.status,updatedAt:sources.vbo.updatedAt,cboStatus:sources.cbo.status,cboUpdatedAt:sources.cbo.updatedAt});let state=makeState();
+const makeState=()=>({players:buildEntries(applyAdminExtras(applyIdentityRules(merge(),currentAdminContent().identityRules),currentAdminContent()),currentAdminContent(),currentMoves().seasons,teamId,ownedPlayerMoves,isRetired),status:sources.vbo.status,updatedAt:sources.vbo.updatedAt,cboStatus:sources.cbo.status,cboUpdatedAt:sources.cbo.updatedAt});let state=makeState();
 const emit=()=>{state=makeState();listeners.forEach(f=>f())};
 let rebuildTimer;
 subscribeSeason(()=>{if(rebuildTimer)return;rebuildTimer=setTimeout(()=>{rebuildTimer=null;emit()},50)});

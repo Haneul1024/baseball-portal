@@ -11,7 +11,7 @@ export function buildEntries(players,content,moveSeasons,teamId,playerMoves,isRe
  for(const r of players.rosters.filter(current)){
   if(r.shared)continue; // synthetic shared rows are never independent registrations
   const p=profiles[r.id];if(!p||['이신동','정운홍'].includes(p.name)||p.adminStatus==='은퇴')continue;
-  const events=playerMoves(moveSeasons,r.name,p.identityKey,teamId,r.season==='cbo2'?'CBO':'VBO');
+  const events=playerMoves(players,moveSeasons,r.id,teamId,r.season==='cbo2'?'CBO':'VBO');
   if(p.adminStatus!=='현역 복귀'&&isRetired(events))continue;
   // A real CBO registration with the same identity and parent registration is represented only once.
   if(['nxt','sb'].includes(r.team)&&players.rosters.some(x=>current(x)&&!x.shared&&x.id===r.id&&affiliates[x.team]===r.team))continue;
