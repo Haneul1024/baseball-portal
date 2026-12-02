@@ -16,6 +16,6 @@ export function battingQualification(league,season,stage,original){
  const fallback={wbo1:30,wbo2:32,wbo3:32,vbo1:36,vbo2:32,vbo3:36,vbo4:35,vbo5:35};
  const games=original.games|| (sizes.length===1?sizes[0]:fallback[id]);
  if(!Number.isInteger(games)||games<=0)return original;
- const multiplier=/^vbo[123]$/.test(id)?31:30;
+ const multiplier=/^vbo[23]$/.test(id)?31:30;
  return {...original,pa:Math.floor(games*multiplier/10),batOriginalFlags:false,batConfirmed:true};
 }
