@@ -1,12 +1,23 @@
-.portal .season-navigator{display:inline-flex;align-items:stretch;gap:4px;max-width:100%;min-width:0;vertical-align:middle;flex:0 1 auto}
-.portal .season-navigator select{min-width:0;max-width:100%;width:auto;flex:1 1 auto;margin:0}
-.portal .season-navigator button{display:grid;place-items:center;flex:0 0 36px;width:36px;min-height:36px;padding:0;margin:0;border:1px solid var(--line,#dce3eb);border-radius:5px;background:#fff;color:#17243a;cursor:pointer}
-.portal .season-navigator button:not(:disabled):hover{border-color:var(--bright);color:var(--bright)}
-.portal .season-navigator button:disabled{opacity:.35;cursor:default}
-.portal .season-navigator svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:700px){.portal .season-navigator button{flex-basis:44px;width:44px;min-height:44px}.portal .panel-head:has(.season-navigator){flex-wrap:wrap}}
-
-.portal .season-panel-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;min-width:0;max-width:100%}
-.portal .panel-head>.season-navigator,.portal .panel-head>.season-panel-actions{margin-left:auto}
+/* Season picker: quiet text and round arrows, shared by every content panel. */
+.portal .season-navigator{display:inline-flex;align-items:center;justify-content:center;gap:10px;max-width:100%;min-width:0;vertical-align:middle;flex:0 1 auto}
+.portal .season-navigator select{appearance:none;-webkit-appearance:none;min-width:0;max-width:100%;width:auto;flex:0 1 auto;margin:0;padding:6px 4px;border:0;border-radius:4px;background:transparent;color:inherit;font-size:15px;font-weight:700;text-align:center;text-align-last:center;cursor:pointer;box-shadow:none}
+.portal .season-navigator select option{background:#fff;color:#17243a;font-weight:400;text-align:left}
+.portal .season-navigator button{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;min-height:30px;padding:0;margin:0;border:1px solid var(--line,#dce3eb);border-radius:50%;background:transparent;color:inherit;cursor:pointer}
+.portal .season-navigator button:not(:disabled):hover{border-color:var(--bright);color:var(--bright);background:var(--soft,#f4f5f7)}
+.portal .season-navigator button:disabled{opacity:.3;cursor:default}
+.portal .season-navigator svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* Equal outer columns put the selector at the actual centre, irrespective of title width. */
+.portal .panel-head:has(>.season-navigator),.portal .panel-head:has(>.season-panel-actions>.season-navigator),.portal .roster-season-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,max-content) minmax(0,1fr);align-items:center;column-gap:10px;row-gap:8px}
+.portal .panel-head:has(>.season-navigator)>h2,.portal .panel-head:has(>.season-panel-actions>.season-navigator)>h2,.portal .roster-season-head>h3{grid-column:1;grid-row:1;min-width:0;justify-self:start;overflow-wrap:anywhere;margin:0}
+.portal .panel-head>.season-navigator,.portal .season-panel-actions>.season-navigator,.portal .roster-season-head>.season-navigator{grid-column:2;grid-row:1;justify-self:center;margin:0}
+.portal .season-panel-actions{display:contents}
+.portal .season-panel-actions>.text-button{grid-column:3;grid-row:1;justify-self:end;margin:0}
 .portal .season-panel-actions .text-button:disabled{opacity:.4;cursor:default}
-@media(max-width:700px){.portal .season-panel-actions{justify-content:flex-start}.portal .panel-head>.season-navigator,.portal .panel-head>.season-panel-actions{margin-left:0}}
+.portal .roster-season-head{padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:4px}
+@media(max-width:700px){.portal .season-navigator{gap:6px}.portal .season-navigator button{flex-basis:44px;width:44px;height:44px;min-height:44px}.portal .season-navigator select{font-size:16px;min-height:44px}}
+/* Keep both the heading and the controls usable when the available width is small. */
+@media(max-width:480px){
+ .portal .panel-head:has(>.season-navigator),.portal .panel-head:has(>.season-panel-actions>.season-navigator),.portal .roster-season-head{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:6px}
+ .portal .panel-head>.season-navigator,.portal .season-panel-actions>.season-navigator,.portal .roster-season-head>.season-navigator{grid-column:1/-1;grid-row:2}
+ .portal .season-panel-actions>.text-button{grid-column:2;grid-row:1}
+}

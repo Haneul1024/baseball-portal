@@ -157,7 +157,7 @@ function Portal(){
  {page==='선수이동현황'&&<Moves key={league} data={data} league={league}/>}
  {page==='관리자'&&<Admin/>}
  {page==='역사관'&&<LeagueHistory key={league} league={league} data={data} allTeams={[...vboTeams,...cboTeams,...historicalTeams]}/>}
- </main><footer><div className="shell footer"><div className="footer-brand"><img decoding="async" src={league==='CBO'?cboLogo:v_league} alt={league}/><div><b>VBO & CBO 공식 포털</b><p>가상 프로야구 리그 통합 정보 서비스</p></div></div><div><small>독립 가상 리그 · 실제 프로야구 단체와 무관</small><small className="portal-version">© VBO &amp; CBO · v2.9.8.12 BETA</small> <a className="admin-footer" href={'#'+league+'/관리자'}>관리자</a></div></div></footer></div>
+ </main><footer><div className="shell footer"><div className="footer-brand"><img decoding="async" src={league==='CBO'?cboLogo:v_league} alt={league}/><div><b>VBO & CBO 공식 포털</b><p>가상 프로야구 리그 통합 정보 서비스</p></div></div><div><small>독립 가상 리그 · 실제 프로야구 단체와 무관</small><small className="portal-version">© VBO &amp; CBO · v2.9.8.13 BETA</small> <a className="admin-footer" href={'#'+league+'/관리자'}>관리자</a></div></div></footer></div>
 }
 
 class PortalErrorBoundary extends Component {
