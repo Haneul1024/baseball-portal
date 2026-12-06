@@ -38,6 +38,8 @@ import v_dmrt from './assets/vbo/dmrt.png'
 import v_ks from './assets/vbo/ks.png'
 import v_lu from './assets/vbo/lu.webp'
 import v_bal from './assets/vbo/bal.webp'
+import old_ydp from './assets/vbo/ydp-old.webp'
+import old_sb from './assets/cbo/sb-old.webp'
 import v_seureopge from './assets/vbo/seureopge.webp'
 import cboLogo from './assets/cbo/league.webp'
 import logo_ax from './assets/cbo/ax.webp'
@@ -63,7 +65,7 @@ const cboTeams = [
 {id:"rode",name:"로데 핑거팁스",short:"로데",color:"#111111",accent:"#FFFFFF",logo:logo_rode,roster:[]},
 {id:"swings",name:"방망이 스윙스",short:"방망이",color:"#04162D",accent:"#CDA363",logo:logo_swings,roster:[]},
 {id:"crown",name:"크라운 비어스",short:"크라운",color:"#081E38",accent:"#CDA434",logo:logo_crown,roster:[]},
-{id:"sb",name:"성북 트리아나",short:"SB",color:"#CF4691",accent:"#F47DB3",logo:logo_sb,roster:[]},
+{id:"sb",name:"SB 트리아나",short:"SB",color:"#CF4691",accent:"#F47DB3",logo:logo_sb,roster:[]},
 {id:"hanjin",name:"한진 거너스",short:"한진",color:"#06264F",accent:"#42B5EE",logo:logo_hanjin,roster:[]},
 {id:"renault",name:"르노 마스터즈",short:"르노",color:"#071B35",accent:"#A50829",logo:logo_renault,roster:[]},
 {id:"royal",name:"로얄 피닉스",short:"로얄",color:"#8D1026",accent:"#F4B23C",logo:logo_royal,roster:[]},
@@ -75,17 +77,17 @@ const menus = ['홈','일정·결과','순위','기록실','구단','선수이�
 const vboTeams = [
  ['cj','CJ위치스','CJ','#8000FF','#A5F542',v_cj],['dmrt','DMRT 플러스','DMRT','#0085FF','#FF007F',v_dmrt],['ks','KS 나이츠','KS','#00CCD7','#004347',v_ks],['lu','LU Stars','LU','#8060BB','#FFC400',v_lu],['bal','북악 라베가','BAL','#315288','#FDBF00',v_bal],['seureopge','스럽게 처음처럼','스럽게','#101010','#808080',v_seureopge]
 ].map(([id,name,short,color,accent,logo])=>({id,name,short,color,accent,logo,roster:[]}))
-const historicalTeams = [...cboTeams.filter(t=>!['royal','renault','hanjin'].includes(t.id)), ...[['tva','TVA 타임스','TVA','해체'],['ul','UL 스미이치몬즈','UL','해체'],['nxt','NXT 나이츠','NXT','참가 중단']].map(([id,name,short,status])=>({id,name,short,status,logo:({tva:logo_tva,ul:logo_ul,nxt:logo_nxt})[id]}))]
+const historicalTeams = [...cboTeams.filter(t=>!['royal','renault','hanjin'].includes(t.id)).map(t=>t.id==='sb'?{...t,logo:old_sb,color:'#D10A69'}:t), ...[['tva','TVA 타임스','TVA','해체'],['ul','UL 스미이치몬즈','UL','해체'],['nxt','NXT 나이츠','NXT','참가 중단']].map(([id,name,short,status])=>({id,name,short,status,logo:({tva:logo_tva,ul:logo_ul,nxt:logo_nxt})[id]}))]
 const emptySeason = {games:[],standings:[],series:[],batters:[],pitchers:[],moves:[],news:[],history:[],rules:[]}
 const historicVboNames={adidas:'아디다스 러너즈',knightx:'KnightX',nike:'나이키 드래곤즈',kfc:'KFC 드래곤즈'}
 const oldSeasons=['wbo2','wbo3','vbo1','vbo2'];
 const historicLogo=(id,t)=>({adidas:old_adidas,knightx:old_knightx,kfc:old_kfc,nike:id==='vbo4'?old_nike_champions:old_nike,ks:oldSeasons.includes(id)?old_ks_old:v_ks,lu:oldSeasons.includes(id)?old_lu_old:v_lu})[t];
-const vboHistory=Object.entries(vboRecords).reverse().map(([id,r])=>({...emptySeason,...vboSeasons[id],id,label:id==='wbo0'?'제1회 WBO':id.startsWith('wbo')?'WBO 23-'+id.slice(3)+'시즌':'VBO '+id.slice(3)+'시즌',teams:r.teams.map(t=>{const base=vboTeams.find(x=>x.id===t)||{id:t,name:t==='nike'&&id==='vbo4'?'나이키 챔피언스':historicVboNames[t]||t,short:t==='adidas'?'아디다스':t==='knightx'?'KnightX':t==='kfc'?'KFC':'나이키'};return {...base,logo:historicLogo(id,t)||base.logo}})}))
+const vboHistory=Object.entries(vboRecords).reverse().map(([id,r])=>({...emptySeason,...vboSeasons[id],id,label:id==='wbo0'?'제1회 WBO':id.startsWith('wbo')?'WBO 23-'+id.slice(3)+'시즌':'VBO '+id.slice(3)+'시즌',teams:r.teams.map(t=>{const base=vboTeams.find(x=>x.id===t)||{id:t,name:t==='nike'&&id==='vbo4'?'나이키 챔피언스':historicVboNames[t]||t,short:t==='adidas'?'아디다스':t==='knightx'?'KnightX':t==='kfc'?'KFC':'나이키'};return t==='bal'?{...base,name:'YDP 라베가',short:'YDP',logo:old_ydp,color:'#274980',accent:'#080C15'}:{...base,logo:historicLogo(id,t)||base.logo}})}))
 const leagues = {
  CBO:{name:'CBO',teams:cboTeams,seasons:[{...emptySeason,id:'2',label:'CBO 2시즌',teams:cboTeams},{...emptySeason,...season1,id:'1',label:'CBO 1시즌',teams:historicalTeams}]},
  VBO:{name:'VBO',teams:vboTeams,seasons:[{...emptySeason,id:'vbo5',label:'VBO 5시즌',teams:vboTeams},...vboHistory]}
 }
-function TeamLabel({id,short=false,teams=historicalTeams,name}){const t=teams.find(x=>x.id===id)||[...historicalTeams,...vboTeams].find(x=>x.id===id);return <span className="team-label">{t?.logo&&<img decoding="async" src={t.logo} alt=""/>}<span>{name||(short?t?.short:t?.name)||id}</span></span>}
+function TeamLabel({id,short=false,teams=historicalTeams,name}){const t=teams.find(x=>x.id===id)||[...historicalTeams,...vboTeams].find(x=>x.id===id);return <span className="team-label">{t?.logo&&<img decoding="async" src={t.logo} alt=""/>}<span>{id==='bal'?(short?t?.short:t?.name)||name||id:name||(short?t?.short:t?.name)||id}</span></span>}
 
 function GameTable({games,post=false,teams}){return <div className="table-scroll" tabIndex={0} role="region" aria-label="가로 스크롤 가능한 기록표"><table className="game-table"><thead><tr>{post&&<th>경기</th>}<th>원정팀</th><th>결과 (원정 : 홈)</th><th>홈팀</th><th>경기장</th></tr></thead><tbody>{games.map((g,i)=><tr key={i}>{post&&<td>{g.round}차전</td>}<td className={g.awayScore>g.homeScore?'winner':''}><TeamLabel id={g.away} teams={teams} name={g.awayName}/></td><td className="result">{g.awayScore==null||g.homeScore==null?<small className="game-state">경기 예정</small>:null}<span className={g.awayScore>g.homeScore?'winner':''}>{g.awayScore??'-'}</span> : <span className={g.homeScore>g.awayScore?'winner':''}>{g.homeScore??'-'}</span></td><td className={g.homeScore>g.awayScore?'winner':''}><TeamLabel id={g.home} teams={teams} name={g.homeName}/></td><td>{g.venue}</td></tr>)}</tbody></table>{!games.length&&<Empty>등록된 경기 일정 및 결과가 없습니다.</Empty>}</div>}
 function regularPages(season){
@@ -147,8 +149,8 @@ function Portal(){
  {page==='구단'&&<Panel title={team?team.name:clubSeasonId==='all'?'전체 구단':`${selectedClubSeason.label} 참가 구단`} action={team&&<button className="text-button" onClick={()=>go(league,'구단')}>← 전체 구단</button>}>{team?<ClubDetail key={league+team.id+(route.clubTab||'')+(route.clubEntry||'')} team={team} league={league} data={data} initialTab={route.clubTab} initialEntry={route.clubEntry} linkedClub={league==='VBO'&&['ks','bal'].includes(team.id)?logoMap([...cboTeams,...historicalTeams].find(t=>t.id===(team.id==='ks'?'nxt':'sb'))):league==='CBO'&&['nxt','sb'].includes(team.id)?logoMap(vboTeams.find(t=>t.id===(team.id==='nxt'?'ks':'bal'))):null}/>:clubSeasonId!=='all'?<div className="team-grid">{seasonClubs.map(clubCard)}</div>:<><div className="team-grid">{activeClubs.map(clubCard)}</div>{archivedClubs.length>0&&<section><div className="panel-head" style={{borderTop:"1px solid var(--line)"}}><h2>역대 구단 · 휴단 구단</h2></div><div className="team-grid">{archivedClubs.map(clubCard)}</div></section>}</>}</Panel>}
  {page==='선수이동현황'&&<Moves key={league} data={data} league={league}/>}
  {page==='관리자'&&<Admin/>}
- {page==='역사관'&&<LeagueHistory key={league} league={league} data={data} allTeams={[...vboTeams,...historicalTeams]}/>}
- </main><footer><div className="shell footer"><div className="footer-brand"><img decoding="async" src={league==='CBO'?cboLogo:v_league} alt={league}/><div><b>VBO & CBO 공식 포털</b><p>가상 프로야구 리그 통합 정보 서비스</p></div></div><div><small>독립 가상 리그 · 실제 프로야구 단체와 무관</small><small className="portal-version">© VBO &amp; CBO · v2.9.8.8 BETA</small> <a className="admin-footer" href={'#'+league+'/관리자'}>관리자</a></div></div></footer></div>
+ {page==='역사관'&&<LeagueHistory key={league} league={league} data={data} allTeams={[...vboTeams,...cboTeams,...historicalTeams]}/>}
+ </main><footer><div className="shell footer"><div className="footer-brand"><img decoding="async" src={league==='CBO'?cboLogo:v_league} alt={league}/><div><b>VBO & CBO 공식 포털</b><p>가상 프로야구 리그 통합 정보 서비스</p></div></div><div><small>독립 가상 리그 · 실제 프로야구 단체와 무관</small><small className="portal-version">© VBO &amp; CBO · v2.9.8.9 BETA</small> <a className="admin-footer" href={'#'+league+'/관리자'}>관리자</a></div></div></footer></div>
 }
 
 class PortalErrorBoundary extends Component {
