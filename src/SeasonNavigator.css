@@ -5,3 +5,8 @@
 .portal .season-navigator button:disabled{opacity:.35;cursor:default}
 .portal .season-navigator svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:700px){.portal .season-navigator button{flex-basis:44px;width:44px;min-height:44px}.portal .panel-head:has(.season-navigator){flex-wrap:wrap}}
+
+.portal .season-panel-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;min-width:0;max-width:100%}
+.portal .panel-head>.season-navigator,.portal .panel-head>.season-panel-actions{margin-left:auto}
+.portal .season-panel-actions .text-button:disabled{opacity:.4;cursor:default}
+@media(max-width:700px){.portal .season-panel-actions{justify-content:flex-start}.portal .panel-head>.season-navigator,.portal .panel-head>.season-panel-actions{margin-left:0}}
