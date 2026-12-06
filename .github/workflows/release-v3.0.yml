@@ -1,0 +1,117 @@
+name: VBO CBO v3.0 scheduled release
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '45 14 7 12 *'
+    - cron: '7,17,27 15 7 12 *'
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: portal-v3-0-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CF_VERSION: ${{ secrets.CLOUDFLARE_WORKER_VERSION_ID }}
+      RELEASE_ARMED: ${{ vars.V3_RELEASE_ARMED }}
+    steps:
+      - name: Validate or release v3.0
+        shell: python
+        run: |
+          import datetime as dt, json, os, re, time, urllib.request, urllib.error, uuid
+          UTC = dt.timezone.utc
+          start = dt.datetime(2026, 12, 7, 15, 0, tzinfo=UTC)
+          deadline = start + dt.timedelta(minutes=45)
+          manual = os.environ['GITHUB_EVENT_NAME'] == 'workflow_dispatch'
+          now = lambda: dt.datetime.now(UTC)
+          if not manual:
+              if os.environ.get('RELEASE_ARMED') != 'true':
+                  print('NOT ARMED: no changes made.'); raise SystemExit(0)
+              if not start-dt.timedelta(minutes=25) <= now() < deadline:
+                  print('Outside the one-time release window.'); raise SystemExit(0)
+              while now() < start:
+                  time.sleep(min(30, max(0, (start-now()).total_seconds())))
+          repo = os.environ['GITHUB_REPOSITORY']
+          account = os.environ['CF_ACCOUNT'].strip()
+          version = os.environ['CF_VERSION'].strip().lower()
+          assert repo.lower() == 'haneul1024/baseball-portal', 'Wrong repository'
+          assert re.fullmatch(r'[0-9a-fA-F]{32}', account), 'Invalid account ID'
+          assert str(uuid.UUID(version)) == version and version.startswith('9eba637a'), 'Wrong v3.0 Worker version ID'
+          assert os.environ['CF_TOKEN'], 'Missing Cloudflare token'
+          cfbase = 'https://api.cloudflare.com/client/v4/accounts/'+account+'/workers/scripts/baseball-portal-api'
+          ghbase = 'https://api.github.com/repos/'+repo
+          def request(url, token, method='GET', payload=None, github=False):
+              headers = {'Authorization':'Bearer '+token, 'Accept':'application/json', 'Content-Type':'application/json', 'User-Agent':'portal-v3-release'}
+              if github:
+                  headers['Accept'] = 'application/vnd.github+json'
+                  headers['X-GitHub-Api-Version'] = '2022-11-28'
+              body = None if payload is None else json.dumps(payload).encode()
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(url, data=body, headers=headers, method=method), timeout=45) as r:
+                      raw = r.read()
+                      return json.loads(raw) if raw else None
+              except urllib.error.HTTPError as e:
+                  raise RuntimeError(f'{method} {"GitHub" if github else "Cloudflare"} HTTP {e.code}') from None
+          def gh(path, method='GET', payload=None):
+              return request(ghbase+path, os.environ['GH_TOKEN'], method, payload, True)
+          def cf(path, method='GET', payload=None):
+              data = request(cfbase+path, os.environ['CF_TOKEN'], method, payload)
+              if not data or data.get('success') is not True:
+                  raise RuntimeError('Cloudflare API returned failure')
+              return data['result']
+          def active():
+              versions = cf('/deployments')['deployments'][0]['versions']
+              assert len(versions)==1 and versions[0]['percentage']==100, 'Unexpected split traffic'
+              return versions[0]['version_id'].lower()
+          release = gh('/branches/release-v3.0')['commit']['sha']
+          main = gh('/branches/main')['commit']['sha']
+          assert release.startswith('3b807b8'), 'Release branch differs from the verified preview'
+          assert cf('/versions/'+version)['id'].lower() == version, 'Worker version lookup failed'
+          current = active()
+          merged = gh('/compare/'+release+'...'+main)['status'] in ('ahead','identical')
+          if merged:
+              assert current == version, 'Frontend already merged but Worker is not v3.0; check manually'
+              print('ALREADY RELEASED: no changes made.'); raise SystemExit(0)
+          compare = gh('/compare/'+main+'...'+release)
+          base = compare['merge_base_commit']['sha']
+          assert base.startswith('c754050'), 'Unexpected common base; review branches'
+          if main != base:
+              changed = {f['filename'] for f in gh('/compare/'+base+'...'+main)['files']}
+              assert changed <= {'.github/workflows/release-v3.0.yml'}, 'Unexpected main changes; review before release'
+          assert current.startswith('9aeedd8e') or current == version, 'Unexpected live Worker version'
+          print('Branch, preview commit, Worker version and active traffic verified.')
+          if manual:
+              assert current.startswith('9aeedd8e'), 'Worker is not the expected beta version'
+              print('PREFLIGHT PASSED: read-only; no deployment or merge performed.')
+              raise SystemExit(0)
+          assert start <= now() < deadline, 'Release window ended'
+          if current != version:
+              cf('/deployments', 'POST', {'strategy':'percentage','versions':[{'version_id':version,'percentage':100}]})
+              for _ in range(12):
+                  if active() == version: break
+                  time.sleep(5)
+              else: raise RuntimeError('Worker activation not verified; main left unchanged')
+          assert active() == version, 'Worker activation not verified'
+          print('Worker v3.0 active at 100%.')
+          assert gh('/branches/main')['commit']['sha'] == main, 'Main changed during release; check manually'
+          gh('/merges','POST',{'base':'main','head':release,'commit_message':'Release VBO & CBO portal v3.0'})
+          newmain = gh('/branches/main')['commit']['sha']
+          assert gh('/compare/'+release+'...'+newmain)['status'] in ('ahead','identical'), 'Main merge not verified'
+          print('Main merged. Cloudflare Pages Git integration should start production build.')
+          try:
+              gh('/actions/workflows/deploy.yml/dispatches','POST',{'ref':'main'})
+              print('Existing GitHub Pages workflow dispatched.')
+          except Exception as exc:
+              print('GitHub Pages mirror dispatch failed; run deploy.yml manually:', type(exc).__name__)
+          print('Release requests completed. Verify Cloudflare Pages production build and site separately.')
