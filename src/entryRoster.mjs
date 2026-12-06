@@ -28,7 +28,7 @@ export function buildEntries(players,content,moveSeasons,teamId,playerMoves,isRe
   if(!team||!entryTeams.includes(team))continue;
   const matches=candidates.filter(([id,p])=>!(name==='홍성민'&&team==='naver'&&p.identityKey!=='홍성민|naver')).filter(([id,p])=>(groups[team]||[]).some(r=>r.id===id)||[...p.rosters,...p.records].some(r=>(r.latestTeam||r.team)===team));
   if(matches.length>1||(!matches.length&&candidates.length&&!(name==='홍성민'&&team==='naver')))continue;
-  let [id,p]=matches[0]||[];if(!id){id='NEW:'+encodeURIComponent(name+'|'+team);p={name,identityKey:name+'|'+team,rosters:[],records:[],awards:[]};}
+  let [id,p]=matches[0]||[];if(!id){const oldId='NEW:'+encodeURIComponent(name+'|'+team);id=content.idPromotions?.[oldId]||oldId;p={name,identityKey:name+'|'+team,rosters:[],records:[],awards:[]};}
   const later=events.find(x=>x.name===name&&x.season.slice(0,3)===m.season.slice(0,3)&&([teamId(x.to),teamId(x.from)].includes(team)||(!teamId(x.to)&&!teamId(x.from)&&(name!=='홍성민'||(x===m&&team==='naver')))));
   if(clean(later?.type)!=='군보류'||p.adminStatus==='은퇴')continue;
   profiles[id]=p;
@@ -46,6 +46,6 @@ export function buildEntries(players,content,moveSeasons,teamId,playerMoves,isRe
  }
  const byId=new Map();for(const r of display){const a=byId.get(r.id)||[];a.push(r);byId.set(r.id,a);}
  for(const [id,p] of Object.entries(profiles)){profiles[id]={...p,rosters:[...p.rosters.filter(r=>!current(r)),...(byId.get(id)||[])]};}
- const identityKeys={...players.identityKeys};for(const [id,p] of Object.entries(profiles))if(!identityKeys[p.identityKey])identityKeys[p.identityKey]=id;
+ const identityKeys={...players.identityKeys};for(const [id,p] of Object.entries(profiles)){if(!identityKeys[p.identityKey])identityKeys[p.identityKey]=id;const old='NEW:'+encodeURIComponent(p.identityKey);if(!identityKeys[old])identityKeys[old]=id;}
  return {...players,profiles,identityKeys,rosters:[...history,...display],entryBase:base};
 }

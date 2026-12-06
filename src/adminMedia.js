@@ -25,7 +25,7 @@ export async function downloadBackup(progress){
  for(const [key,value] of Object.entries(map)){let data=value;if(isRef(value)){const r=await fetch(value,{cache:'no-store'});if(!r.ok)throw Error('이미지를 읽을 수 없습니다. 변경이 없는 상태에서 다시 백업하세요.');data=await fileData(await r.blob());}if(!isInline(data))throw Error('백업 이미지 형식 오류');parts.push(first?'':',',JSON.stringify(key),':',JSON.stringify(data));first=false;progress(`${++done}/${total}장 백업 중`);}
  }
  const latest=await adminRequest('backup-manifest');if(latest.content.revision!==d.revision)throw Error('백업 중 관리자 데이터가 변경되었습니다. 다시 백업하세요.');
- parts.push('}}}');const url=URL.createObjectURL(new Blob(parts,{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='portal-admin-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);
+ parts.push('}}}');const url=URL.createObjectURL(new Blob(parts,{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='portal-admin-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);return d.revision;
 }
 export async function restoreBackup(file,progress){
  if(file.size>145_000_000)throw Error('백업 파일은 145MB 이하만 가능합니다.');const backup=JSON.parse(await file.text());if(backup?.format!=='portal-admin-v1'||!backup.content||!Number.isInteger(backup.content.revision))throw Error('백업 파일을 확인하세요.');
