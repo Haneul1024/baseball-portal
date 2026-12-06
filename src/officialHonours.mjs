@@ -1,6 +1,6 @@
 // Historical source snapshots: CBO 1 awards and VBO/WBO + CBO drafts.
 // Bind to existing post-identity-rule profiles, never create or reassign IDs.
-export const sameTeam=(a,b)=>!!a&&!!b&&({nike:'seureopge',kfc:'seureopge',adidas:'ks',knightx:'ks',nxt:'ks',sb:'ydp'}[a]||a)===({nike:'seureopge',kfc:'seureopge',adidas:'ks',knightx:'ks',nxt:'ks',sb:'ydp'}[b]||b);
+export const sameTeam=(a,b)=>!!a&&!!b&&({nike:'seureopge',kfc:'seureopge',adidas:'ks',knightx:'ks',nxt:'ks',sb:'bal'}[a]||a)===({nike:'seureopge',kfc:'seureopge',adidas:'ks',knightx:'ks',nxt:'ks',sb:'bal'}[b]||b);
 const league=s=>String(s||'').startsWith('cbo')?'CBO':'VBO';
 const norm=n=>String(n||'').replace(/\s+/g,'').normalize('NFC');
 const alias=n=>({'하예찬':'백예찬','탐 슨':'탐슨'})[n]||n;

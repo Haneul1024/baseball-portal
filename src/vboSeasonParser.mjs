@@ -1,9 +1,9 @@
 const txt=v=>String(v??'').trim();
 const num=v=>{const s=txt(v).replaceAll(',','');return s!==''&&s!=='-'&&Number.isFinite(Number(s))?Number(s):null};
-const teams=['ydp','seureopge','dmrt','cj','ks','lu'];
-const tabs=['YDP','스럽게','DMRT','CJ','KS','LU'];
+const teams=['bal','seureopge','dmrt','cj','ks','lu'];
+const tabs=['BAL','스럽게','DMRT','CJ','KS','LU'];
 export const vboRecordTabs=[...tabs,...tabs.map(t=>t+' 수비이닝'),'이적선수 통합','리그 합계'];
-const teamId=v=>{const s=txt(v).replace(/\s/g,'').toLowerCase();return ['ydp','스럽게','dmrt','cj','ks','lu'].map((p,i)=>s.startsWith(p)?teams[i]:null).find(Boolean)||null};
+const teamId=v=>{const s=txt(v).replace(/\s/g,'').toLowerCase();return /^(ydp|bal|북악)/.test(s)?'bal':['bal','스럽게','dmrt','cj','ks','lu'].map((p,i)=>s.startsWith(p)?teams[i]:null).find(Boolean)||null};
 const score=v=>{const n=num(v);return n!==null&&Number.isInteger(n)&&n>=0?n:null};
 export function parseRegular(rows){
  if(!txt(rows[2]?.[1]).includes('순위')||!txt(rows[15]?.[2]).includes('홈팀'))throw Error('Unexpected regular layout');

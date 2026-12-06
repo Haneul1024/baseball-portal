@@ -16,9 +16,9 @@ import logo_cj from "./assets/vbo/cj.png"
 import logo_dmrt from "./assets/vbo/dmrt.png"
 import logo_ks from "./assets/vbo/ks.png"
 import logo_lu from "./assets/vbo/lu.webp"
-import logo_ydp from "./assets/vbo/ydp.webp"
+import logo_bal from "./assets/vbo/bal.webp"
 import logo_seureopge from "./assets/vbo/seureopge.webp"
-const crossLeagueLogos={ax:logo_ax,naver:logo_naver,rode:logo_rode,swings:logo_swings,crown:logo_crown,sb:logo_sb,hanjin:logo_hanjin,renault:logo_renault,royal:logo_royal,gs:logo_gs,nxt:logo_nxt,tva:logo_tva,ul:logo_ul,cj:logo_cj,dmrt:logo_dmrt,ks:logo_ks,lu:logo_lu,ydp:logo_ydp,seureopge:logo_seureopge}
+const crossLeagueLogos={ax:logo_ax,naver:logo_naver,rode:logo_rode,swings:logo_swings,crown:logo_crown,sb:logo_sb,hanjin:logo_hanjin,renault:logo_renault,royal:logo_royal,gs:logo_gs,nxt:logo_nxt,tva:logo_tva,ul:logo_ul,cj:logo_cj,dmrt:logo_dmrt,ks:logo_ks,lu:logo_lu,bal:logo_bal,seureopge:logo_seureopge}
 import {useState} from 'react'
 import {useMoves,refreshMoves,teamId} from './liveMoves.js'
 import {PlayerLink} from './Players.jsx'

@@ -1,6 +1,6 @@
 import {useState,useEffect} from 'react';
 import {entryLabels,entryTeams,affiliates} from './entryRoster.mjs';
-const names={ks:'KS 나이츠',ydp:'YDP 라베가',cj:'CJ 위치스',dmrt:'DMRT 플러스',lu:'LU 스타즈',seureopge:'스럽게 처음처럼',ax:'AX 위너스',gs:'GS 브레이커스',naver:'네이버 가디언즈',rode:'로데 핑거팁스',royal:'로얄 피닉스',renault:'르노 마스터즈',swings:'방망이 스윙스',crown:'크라운 비어스',hanjin:'한진 거너스',nxt:'NXT 나이츠 (독립 등록)',sb:'SB 트리아나 (독립 등록)'};
+const names={ks:'KS 나이츠',bal:'북악 라베가',cj:'CJ 위치스',dmrt:'DMRT 플러스',lu:'LU 스타즈',seureopge:'스럽게 처음처럼',ax:'AX 위너스',gs:'GS 브레이커스',naver:'네이버 가디언즈',rode:'로데 핑거팁스',royal:'로얄 피닉스',renault:'르노 마스터즈',swings:'방망이 스윙스',crown:'크라운 비어스',hanjin:'한진 거너스',nxt:'NXT 나이츠 (독립 등록)',sb:'성북 트리아나 (독립 등록)'};
 const choices=['first','second','rehab','unassigned'];
 export default function EntryEditor({players,content,change,busy,run,ready}){
  const [team,setTeam]=useState('ks'),[draft,setDraft]=useState({}),[query,setQuery]=useState('');

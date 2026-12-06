@@ -1,5 +1,5 @@
-export const parentTeam=t=>({sb:'ydp',nxt:'ks'})[t]||t;
-export const affiliateTeam=t=>({ydp:'sb',ks:'nxt',sb:'ydp',nxt:'ks'})[t];
+export const parentTeam=t=>({sb:'bal',nxt:'ks'})[t]||t;
+export const affiliateTeam=t=>({bal:'sb',ks:'nxt',sb:'bal',nxt:'ks'})[t];
 export const identityTeam=t=>parentTeam(({nike:'seureopge',kfc:'seureopge',adidas:'ks',knightx:'ks'})[t]||t);
 export const isCurrent=r=>['vbo5','cbo2'].includes(r.season);
 export const rosterLeague=r=>r.season.startsWith('cbo')?'CBO':'VBO';

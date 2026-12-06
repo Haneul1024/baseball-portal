@@ -6,7 +6,7 @@ import {useState} from 'react'
 import golden from './data/golden-glove.json'
 import titles from './data/title-holders.json'
 import './History.css'
-const changes={VBO:[['CJ위치스','쿠팡 피닉스 → CJ위치스'],['KS 나이츠','아디다스 러너즈 → KnightX → KS 나이츠'],['스럽게 처음처럼','나이키 드래곤즈 → KFC 드래곤즈 → 나이키 드래곤즈 → 나이키 챔피언스 → 스럽게 처음처럼']],CBO:[['SB 트리아나','SB 라베가 → SB 트리아나 (1시즌 9차전)'],['TVA 타임스','해체'],['UL 스미이치몬즈','해체'],['NXT 나이츠','참가 중단']]}
+const changes={VBO:[['CJ위치스','쿠팡 피닉스 → CJ위치스'],['KS 나이츠','아디다스 러너즈 → KnightX → KS 나이츠'],['스럽게 처음처럼','나이키 드래곤즈 → KFC 드래곤즈 → 나이키 드래곤즈 → 나이키 챔피언스 → 스럽게 처음처럼']],CBO:[['성북 트리아나','SB 라베가 → 성북 트리아나 (1시즌 9차전)'],['TVA 타임스','해체'],['UL 스미이치몬즈','해체'],['NXT 나이츠','참가 중단']]}
 const clean=s=>(['미등록','미확인'].includes(s)?'-':(s||'')).replace(/CJ 위치스/g,'CJ위치스').replace(/LU 스타즈/g,'LU Stars')
 function split(s){const m=clean(s).match(/^(.*?)\s*\((.*?)\)$/);return m?[m[1],m[2]]:[clean(s)||'-','']}
 export default function LeagueHistory({league,data,allTeams}){

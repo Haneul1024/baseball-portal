@@ -1,6 +1,6 @@
 export const entryLabels={first:'1군',second:'2군',rehab:'재활군',military:'군보류',unassigned:'미분류'};
-export const affiliates={ks:'nxt',ydp:'sb'};
-export const entryTeams=['ks','ydp','cj','dmrt','lu','seureopge','ax','gs','naver','rode','royal','renault','swings','crown','hanjin','nxt','sb'];
+export const affiliates={ks:'nxt',bal:'sb'};
+export const entryTeams=['ks','bal','cj','dmrt','lu','seureopge','ax','gs','naver','rode','royal','renault','swings','crown','hanjin','nxt','sb'];
 const current=r=>['vbo5','cbo2'].includes(r.season);
 const clean=s=>String(s||'').replace(/\s/g,'');
 const transitions=new Set(['군보류','군보류해제','군복귀','현역복귀','영입','트레이드','방출','은퇴','웨이버공시','FA','복귀']);
