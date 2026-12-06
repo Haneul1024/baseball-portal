@@ -16,3 +16,13 @@ export function resolveRegistration(entry,players){
  const duplicates=new Set(rows.filter(r=>r.playerId&&rows.filter(x=>x.playerId===r.playerId).length>1).map(r=>r.playerId));
  return {...entry,players:rows.map(r=>duplicates.has(r.playerId)?{...r,playerId:null,identityStatus:'ambiguous'}:r),creditStatus:'unconfirmed'};
 }
+
+// Schedule pages can contain a multi-game series; their page index is not a
+// club's game number. Use the first match for that club as a starting point.
+export function registrationStart(games,groups,team){
+ const isClubGame=g=>g.home===team||g.away===team;
+ const all=(games||[]).filter(g=>isClubGame(g)&&g.label!=='타이브레이커'&&Number.isInteger(g.round)).sort((a,b)=>a.round-b.round);
+ const first=(groups||[]).flat().filter(g=>isClubGame(g)&&g.label!=='타이브레이커'&&Number.isInteger(g.round)).sort((a,b)=>a.round-b.round)[0];
+ if(!first||all.length!==35||new Set(all.map(g=>g.round)).size!==35)return 1;
+ const i=all.findIndex(g=>g.round===first.round);return i<0?1:i+1;
+}
