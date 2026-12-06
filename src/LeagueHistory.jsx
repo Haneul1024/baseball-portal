@@ -1,3 +1,4 @@
+import SeasonNavigator from './SeasonNavigator.jsx'
 import officialHonours from './data/honours-draft.json'
 import {resolveOfficialOwner} from './officialHonours.mjs'
 import {useRosterData} from './liveRoster.js'
@@ -24,7 +25,7 @@ export default function LeagueHistory({league,data,allTeams}){
  const totals={};rows.forEach(x=>{const n=x.champion;const key=/나이키|KFC/.test(n)?'스럽게 처음처럼':n==='YDP 라베가'?'북악 라베가':n;if(key)totals[key]=(totals[key]||0)+1});
  const table=(heads,values)=><div className="table-scroll" tabIndex={0} role="region" aria-label="가로 스크롤 가능한 기록표"><table><thead><tr>{heads.map(h=><th key={h}>{h}</th>)}</tr></thead><tbody>{values.map((v,i)=><tr key={i}>{v.map((x,j)=><td key={j}>{x||'-'}</td>)}</tr>)}</tbody></table></div>;
  const finals=x=>{const value=clean(x?.final?.mvp);return league==='VBO'&&(!value||value==='미등록')?'-':value;}; const finalTitle=league==='CBO'?'카프시리즈 MVP':'FINALS MVP';
- return <section className="panel archive"><div className="panel-head"><h2>리그 역사관</h2></div><div className="toolbar"><div className="tabs">{tabs.map(t=><button key={t} className={tab===t?'active':''} onClick={()=>setTab(t)}>{t}</button>)}</div>{['개인 타이틀','골든글러브','전반기 베스트상'].includes(tab)&&<select value={r?.id||''} onChange={e=>setId(e.target.value)}>{rows.map(x=><option key={x.id} value={x.id}>{x.season}</option>)}</select>}</div>
+ return <section className="panel archive"><div className="panel-head"><h2>리그 역사관</h2></div><div className="toolbar"><div className="tabs">{tabs.map(t=><button key={t} className={tab===t?'active':''} onClick={()=>setTab(t)}>{t}</button>)}</div>{['개인 타이틀','골든글러브','전반기 베스트상'].includes(tab)&&<SeasonNavigator value={r?.id||''} onChange={e=>setId(e.target.value)}>{rows.map(x=><option key={x.id} value={x.id}>{x.season}</option>)}</SeasonNavigator>}</div>
  {tab==='역대 우승'&&<><div className="archive-hero"><small>DEFENDING CHAMPIONS</small>{logo(latest?.champion,latest)&&<img decoding="async" loading="lazy" src={logo(latest.champion,latest)} alt=""/>}<h2>{latest?.champion}</h2><p>{latest?.season} 우승 · {latest?.final?.wins}승 {latest?.final?.losses}패</p></div><h3>구단별 통산 우승</h3><div className="archive-counts">{Object.entries(totals).sort((a,b)=>b[1]-a[1]).map(([n,c])=><div key={n}>{team(n)}<b>{c}회</b></div>)}</div><h3>역대 우승·준우승</h3>{table(['시즌','우승','준우승'],rows.map(x=>[x.season,team(x.champion,x),team(x.runnerUp,x)]))}</>}
  {tab==='MVP'&&<><div className="archive-grid">{card('시즌 MVP',r?.mvp)}{card(finalTitle,finals(r),r?.champion)}</div>{table(['시즌','시즌 MVP',finalTitle],rows.map(x=>[x.season,clean(x.mvp),clean(finals(x))]))}</>}
  {tab==='신인왕'&&<><div className="archive-grid">{card('신인왕',r?.rookie)}</div>{table(['시즌','신인왕'],rows.filter(x=>x.id!=='wbo0').map(x=>[x.season,clean(x.rookie)]))}</>}
