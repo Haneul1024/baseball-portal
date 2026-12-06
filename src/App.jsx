@@ -1,3 +1,5 @@
+import Registrations from './Registrations.jsx'
+import {useRegistrationRefresh} from './liveRegistrations.js'
 import SeasonNavigator from './SeasonNavigator.jsx'
 import portalBrandLogo from './portal-brand.webp'
 import './PortalBrand.css'
@@ -120,6 +122,7 @@ function Portal(){
  useRosterRefresh()
  useMovesRefresh()
  useSeasonRefresh()
+ useRegistrationRefresh()
  const vboLiveSeason=useLiveSeason(),cboLiveSeason=useLiveCboSeason(),cboHistory=useLiveCboHistory()
  const liveMoves=useMoves()
  const [route,setRoute]=useState(readRoute), [season,setSeason]=useState(()=>readRoute().league==='VBO'?'vbo5':'2'), [tab,setTab]=useState('타자'), [move,setMove]=useState('전체'), [query,setQuery]=useState('')
@@ -149,7 +152,7 @@ function Portal(){
  {page!=='홈'&&<div className="page-title"><div className="eyebrow">{league} / LEAGUE CENTER</div><h1>{page}</h1></div>}
  {s.id===(league==='CBO'?'2':'vbo5')&&['일정·결과','순위','기록실'].includes(page)&&<div className="toolbar"><small className="data-note">{liveSeason.status==='live'?'Google Sheets 연동':liveSeason.status==='cached'?'마지막 확보 자료':'구글 시트 연결 대기'} · {liveSeason.updatedAt?new Date(liveSeason.updatedAt).toLocaleString('ko-KR'):'-'}</small></div>}
  {league==='CBO'&&s.id==='1'&&page==='기록실'&&<div className="toolbar"><small className="data-note">{cboHistory.status==='live'?'Google Sheets 연동':cboHistory.status==='cached'?'마지막 확보 자료':'기존 기록 자료'} · {cboHistory.updatedAt?new Date(cboHistory.updatedAt).toLocaleString('ko-KR'):'-'}</small></div>}
- {page==='일정·결과'&&<Schedule key={league+s.id} season={s} seasonControl={seasonControl}/>}
+ {page==='일정·결과'&&<><Schedule key={league+s.id} season={s} seasonControl={seasonControl}/>{league==='VBO'&&s.id==='vbo5'&&<Registrations season={s}/>}</>}
  {page==='순위'&&<Rankings key={league} season={s} seasonControl={seasonControl}/>}
  {page==='선수 프로필'&&<PlayerProfile key={route.playerId} league={league} id={route.playerId} data={{teams:[...vboTeams.map(logoMap),...cboTeams.map(logoMap),{...logoMap(historicalTeams.find(t=>t.id==='nxt')),color:'#17243B',accent:'#CBD5E1'},...historicalTeams],seasons:[...updatedLeague('VBO').seasons,...updatedLeague('CBO').seasons.map(s=>({...s,id:"cbo"+s.id}))]}}/>}
  {page==='기록실'&&(careerMode?<CareerRecords key={league} league={league} data={data} seasonControl={seasonControl}/>:<Records key={league+s.id} league={league} season={s} teams={[...s.teams].sort(compareTeams)} seasonControl={seasonControl}/>)}
@@ -157,7 +160,7 @@ function Portal(){
  {page==='선수이동현황'&&<Moves key={league} data={data} league={league}/>}
  {page==='관리자'&&<Admin/>}
  {page==='역사관'&&<LeagueHistory key={league} league={league} data={data} allTeams={[...vboTeams,...cboTeams,...historicalTeams]}/>}
- </main><footer><div className="shell footer"><div className="footer-brand"><img decoding="async" src={league==='CBO'?cboLogo:v_league} alt={league}/><div><b>VBO & CBO 공식 포털</b><p>가상 프로야구 리그 통합 정보 서비스</p></div></div><div><small>독립 가상 리그 · 실제 프로야구 단체와 무관</small><small className="portal-version">© VBO &amp; CBO · v2.9.8.13 BETA</small> <a className="admin-footer" href={'#'+league+'/관리자'}>관리자</a></div></div></footer></div>
+ </main><footer><div className="shell footer"><div className="footer-brand"><img decoding="async" src={league==='CBO'?cboLogo:v_league} alt={league}/><div><b>VBO & CBO 공식 포털</b><p>가상 프로야구 리그 통합 정보 서비스</p></div></div><div><small>독립 가상 리그 · 실제 프로야구 단체와 무관</small><small className="portal-version">© VBO &amp; CBO · v2.9.8.14 BETA</small> <a className="admin-footer" href={'#'+league+'/관리자'}>관리자</a></div></div></footer></div>
 }
 
 class PortalErrorBoundary extends Component {
