@@ -3,7 +3,7 @@
     {
       "season": "vbo5",
       "team": "bal",
-      "teamName": "북악 라베가",
+      "teamName": "YDP 라베가",
       "name": "소승만",
       "position": "SP",
       "round": 1,
@@ -13,7 +13,7 @@
     {
       "season": "vbo5",
       "team": "bal",
-      "teamName": "북악 라베가",
+      "teamName": "YDP 라베가",
       "name": "나준호",
       "position": "RP",
       "round": 1,
@@ -73,7 +73,7 @@
     {
       "season": "vbo5",
       "team": "bal",
-      "teamName": "북악 라베가",
+      "teamName": "YDP 라베가",
       "name": "김이안",
       "position": "RF",
       "round": 2,
@@ -133,7 +133,7 @@
     {
       "season": "vbo5",
       "team": "bal",
-      "teamName": "북악 라베가",
+      "teamName": "YDP 라베가",
       "name": "이호준",
       "position": "1B",
       "round": 3,
@@ -193,7 +193,7 @@
     {
       "season": "vbo5",
       "team": "bal",
-      "teamName": "북악 라베가",
+      "teamName": "YDP 라베가",
       "name": "백지훈",
       "position": "CF",
       "round": 4,
@@ -1846,7 +1846,7 @@
       "season": "cbo1",
       "name": "윤세빈",
       "team": "sb",
-      "teamName": "성북 트리아나",
+      "teamName": "SB 트리아나",
       "position": "3루수",
       "kind": "honour",
       "period": "half",
@@ -2324,7 +2324,7 @@
       "season": "cbo1",
       "name": "윤세빈",
       "team": "sb",
-      "teamName": "성북 트리아나",
+      "teamName": "SB 트리아나",
       "position": "",
       "recordKind": "bat",
       "kind": "title",
@@ -2472,7 +2472,7 @@
       "season": "cbo1",
       "name": "천저빈",
       "team": "sb",
-      "teamName": "성북 트리아나",
+      "teamName": "SB 트리아나",
       "position": "유격수",
       "kind": "honour",
       "period": "season",
@@ -2484,7 +2484,7 @@
       "season": "cbo1",
       "name": "러원쥔",
       "team": "sb",
-      "teamName": "성북 트리아나",
+      "teamName": "SB 트리아나",
       "position": "2루수",
       "kind": "honour",
       "period": "season",
@@ -2496,7 +2496,7 @@
       "season": "cbo1",
       "name": "윤세빈",
       "team": "sb",
-      "teamName": "성북 트리아나",
+      "teamName": "SB 트리아나",
       "position": "3루수",
       "kind": "honour",
       "period": "season",
@@ -2532,7 +2532,7 @@
       "season": "cbo1",
       "name": "송시우",
       "team": "sb",
-      "teamName": "성북 트리아나",
+      "teamName": "SB 트리아나",
       "position": "포수",
       "kind": "honour",
       "period": "season",
@@ -2724,7 +2724,7 @@
       "season": "cbo1",
       "name": "천저빈",
       "team": "sb",
-      "teamName": "성북 트리아나",
+      "teamName": "SB 트리아나",
       "position": "",
       "recordKind": "bat",
       "kind": "title",
@@ -2808,7 +2808,7 @@
       "season": "cbo1",
       "name": "윤세빈",
       "team": "sb",
-      "teamName": "성북 트리아나",
+      "teamName": "SB 트리아나",
       "position": "",
       "recordKind": "bat",
       "kind": "title",
@@ -2822,7 +2822,7 @@
       "season": "cbo1",
       "name": "윤세빈",
       "team": "sb",
-      "teamName": "성북 트리아나",
+      "teamName": "SB 트리아나",
       "position": "",
       "recordKind": "bat",
       "kind": "title",
@@ -2892,7 +2892,7 @@
       "season": "cbo1",
       "name": "천저빈",
       "team": "sb",
-      "teamName": "성북 트리아나",
+      "teamName": "SB 트리아나",
       "position": "",
       "recordKind": "bat",
       "kind": "title",
@@ -2928,6 +2928,18 @@
       "category": "OPS",
       "value": "1.098",
       "label": "개인 타이틀 · OPS · 1.098",
+      "sourceTab": "타이틀홀더"
+    },
+    {
+      "season": "cbo1",
+      "name": "홍콩인",
+      "team": "tva",
+      "teamName": "TVA 타임스",
+      "position": "투수",
+      "kind": "honour",
+      "period": "season",
+      "category": "정규시즌 MVP",
+      "label": "정규시즌 MVP",
       "sourceTab": "타이틀홀더"
     }
   ],
@@ -3069,7 +3081,7 @@
             {
               "name": "천저빈",
               "team": "sb",
-              "teamName": "성북 트리아나"
+              "teamName": "SB 트리아나"
             }
           ]
         },
@@ -3123,7 +3135,7 @@
             {
               "name": "윤세빈",
               "team": "sb",
-              "teamName": "성북 트리아나"
+              "teamName": "SB 트리아나"
             }
           ]
         },
@@ -3134,7 +3146,7 @@
             {
               "name": "윤세빈",
               "team": "sb",
-              "teamName": "성북 트리아나"
+              "teamName": "SB 트리아나"
             }
           ]
         },
@@ -3189,7 +3201,7 @@
             {
               "name": "천저빈",
               "team": "sb",
-              "teamName": "성북 트리아나"
+              "teamName": "SB 트리아나"
             }
           ]
         },
@@ -3415,7 +3427,7 @@
             {
               "name": "윤세빈",
               "team": "sb",
-              "teamName": "성북 트리아나"
+              "teamName": "SB 트리아나"
             },
             {
               "name": "밀 러",
