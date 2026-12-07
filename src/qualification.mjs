@@ -19,3 +19,13 @@ export function battingQualification(league,season,stage,original){
  const multiplier=/^vbo[23]$/.test(id)?31:30;
  return {...original,pa:Math.floor(games*multiplier/10),batOriginalFlags:false,batConfirmed:true};
 }
+
+export function seasonQualification(league,season,stage,original){
+ const baseline=battingQualification(league,season,stage,original);
+ if(stage!=='regular'||!((league==='VBO'&&season.id==='vbo5')||(league==='CBO'&&season.id==='2')))return baseline;
+ const counts=Object.fromEntries((season.teams||[]).map(t=>[t.id,0]));
+ for(const game of season.games||[]){if(!Number.isFinite(game.homeScore)||!Number.isFinite(game.awayScore)||/타이브레이커|타이 브레이커|tie.?break/i.test(game.label||''))continue;for(const id of [game.home,game.away])if(Object.hasOwn(counts,id))counts[id]++;}
+ const pa=league==='VBO'?105:100,games=league==='VBO'?35:36;
+ const byTeam=Object.fromEntries(Object.entries(counts).map(([id,n])=>[id,{pa:n?Math.floor(n*pa/games):Infinity,ip:n?n*3:Infinity}]));
+ return {...baseline,byTeam,pa:Infinity,ip:Infinity,originalFlags:false,batOriginalFlags:false};
+}

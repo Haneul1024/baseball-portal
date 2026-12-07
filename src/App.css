@@ -39,3 +39,5 @@
 .portal.vbo .hero .eyebrow{color:#9c2535}.portal.vbo .hero p{color:#365269}.portal.vbo .hero-logo{z-index:2;filter:drop-shadow(0 2px 3px #193c3866) drop-shadow(0 5px 12px #193c3855)}
 .portal.vbo .primary{background:#fff;color:var(--header);box-shadow:0 2px 8px #31546b15}
 @media(max-width:760px){.portal.vbo .field-art{width:100%;background-position:62% center}.portal.vbo .hero::after{background:linear-gradient(90deg,#eaf6fcfa 0%,#eaf6fce8 42%,#eaf6fc50 100%)}}
+
+.portal .news p{white-space:pre-line}
