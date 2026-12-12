@@ -1,0 +1,5 @@
+/ai/data/*
+  Access-Control-Allow-Origin: *
+  X-Content-Type-Options: nosniff
+/ai/*
+  X-Content-Type-Options: nosniff

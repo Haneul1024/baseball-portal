@@ -1,0 +1,36 @@
+# VBO & CBO 공식 포털
+
+> 독립 가상 프로야구 리그의 공개 기록 및 읽기 전용 데이터 안내. 일반 이용 화면은 기존 포털을 이용하세요.
+
+## 데이터 안내
+- [AI 공개 데이터 안내](https://vbocbo.pages.dev/ai/)
+- [과거 데이터 전체 파일 목록](https://vbocbo.pages.dev/ai/data/index.json)
+- [API 전체 목록](https://baseball-portal-api.woohyun081024.workers.dev/api/ai/all)
+
+## API
+- [구단 정보](https://baseball-portal-api.woohyun081024.workers.dev/api/ai/teams)
+- [현재 원본 등록 명단](https://baseball-portal-api.woohyun081024.workers.dev/api/ai/rosters)
+- [선수 목록 및 과거 프로필](https://baseball-portal-api.woohyun081024.workers.dev/api/ai/players)
+- [시즌 기록 및 과거 통산 성적](https://baseball-portal-api.woohyun081024.workers.dev/api/ai/stats)
+- [시즌 순위](https://baseball-portal-api.woohyun081024.workers.dev/api/ai/standings)
+- [구단 및 리그 역사](https://baseball-portal-api.woohyun081024.workers.dev/api/ai/history)
+- [전체 공개 데이터 목록](https://baseball-portal-api.woohyun081024.workers.dev/api/ai/all)
+- [경기 일정·결과](https://baseball-portal-api.woohyun081024.workers.dev/api/ai/games)
+- [선수 이동](https://baseball-portal-api.woohyun081024.workers.dev/api/ai/moves)
+- [VBO 차전별 1군 등록명단](https://baseball-portal-api.woohyun081024.workers.dev/api/ai/registrations)
+
+## 조회 예시
+- [KS 나이츠 원본 등록 명단](https://baseball-portal-api.woohyun081024.workers.dev/api/ai/rosters?league=VBO&team=ks)
+- [VBO 5시즌 타자 기록](https://baseball-portal-api.woohyun081024.workers.dev/api/ai/stats?league=VBO&season=vbo5&kind=bat)
+- [CBO 2시즌 투수 기록](https://baseball-portal-api.woohyun081024.workers.dev/api/ai/stats?league=CBO&season=cbo2&kind=pitch)
+- [VBO 4시즌 구단별 기록](https://baseball-portal-api.woohyun081024.workers.dev/api/ai/stats?league=VBO&season=vbo4&level=club&kind=bat)
+- [VBO 과거 통산 성적](https://baseball-portal-api.woohyun081024.workers.dev/api/ai/stats?league=VBO&scope=career&kind=all)
+- [박준우 과거 선수 기록](https://baseball-portal-api.woohyun081024.workers.dev/api/ai/players?league=VBO&scope=archive&player=%EB%B0%95%EC%A4%80%EC%9A%B0)
+- [CBO 현재 순위](https://baseball-portal-api.woohyun081024.workers.dev/api/ai/standings?league=CBO)
+- [VBO KS 등록명단](https://baseball-portal-api.woohyun081024.workers.dev/api/ai/registrations?league=VBO&team=ks)
+
+## 데이터 사용 시 주의
+- 현재 시즌: VBO 5시즌, CBO 2시즌. 구글 시트 연동 시각과 오류 상태를 확인할 것.
+- 과거 통산: VBO 4시즌/CBO 1시즌까지의 배포 시점 아카이브이며 현재 시즌 미합산.
+- 로스터는 시트 원본 등록 명단이며 공식 최종 엔트리와 다를 수 있음. 동일 이름의 다른 선수를 임의 병합하지 말 것.
+- ip는 아웃카운트. 누락은 0이 아님.

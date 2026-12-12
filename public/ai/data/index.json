@@ -1,0 +1,274 @@
+{
+  "schemaVersion": "1.0",
+  "archiveThrough": {
+    "VBO": "vbo4",
+    "CBO": "cbo1"
+  },
+  "files": [
+    {
+      "name": "cbo-career.json",
+      "url": "https://vbocbo.pages.dev/ai/data/cbo-career.json"
+    },
+    {
+      "name": "cbo-players.json",
+      "url": "https://vbocbo.pages.dev/ai/data/cbo-players.json"
+    },
+    {
+      "name": "cbo-rosters.json",
+      "url": "https://vbocbo.pages.dev/ai/data/cbo-rosters.json"
+    },
+    {
+      "name": "cbo1-bat-club.json",
+      "url": "https://vbocbo.pages.dev/ai/data/cbo1-bat-club.json"
+    },
+    {
+      "name": "cbo1-bat-league.json",
+      "url": "https://vbocbo.pages.dev/ai/data/cbo1-bat-league.json"
+    },
+    {
+      "name": "cbo1-bat-team.json",
+      "url": "https://vbocbo.pages.dev/ai/data/cbo1-bat-team.json"
+    },
+    {
+      "name": "cbo1-pitch-club.json",
+      "url": "https://vbocbo.pages.dev/ai/data/cbo1-pitch-club.json"
+    },
+    {
+      "name": "cbo1-pitch-league.json",
+      "url": "https://vbocbo.pages.dev/ai/data/cbo1-pitch-league.json"
+    },
+    {
+      "name": "cbo1-pitch-team.json",
+      "url": "https://vbocbo.pages.dev/ai/data/cbo1-pitch-team.json"
+    },
+    {
+      "name": "vbo-career.json",
+      "url": "https://vbocbo.pages.dev/ai/data/vbo-career.json"
+    },
+    {
+      "name": "vbo-players.json",
+      "url": "https://vbocbo.pages.dev/ai/data/vbo-players.json"
+    },
+    {
+      "name": "vbo-rosters.json",
+      "url": "https://vbocbo.pages.dev/ai/data/vbo-rosters.json"
+    },
+    {
+      "name": "vbo1-bat-club.json",
+      "url": "https://vbocbo.pages.dev/ai/data/vbo1-bat-club.json"
+    },
+    {
+      "name": "vbo1-bat-league.json",
+      "url": "https://vbocbo.pages.dev/ai/data/vbo1-bat-league.json"
+    },
+    {
+      "name": "vbo1-bat-team.json",
+      "url": "https://vbocbo.pages.dev/ai/data/vbo1-bat-team.json"
+    },
+    {
+      "name": "vbo1-pitch-club.json",
+      "url": "https://vbocbo.pages.dev/ai/data/vbo1-pitch-club.json"
+    },
+    {
+      "name": "vbo1-pitch-league.json",
+      "url": "https://vbocbo.pages.dev/ai/data/vbo1-pitch-league.json"
+    },
+    {
+      "name": "vbo1-pitch-team.json",
+      "url": "https://vbocbo.pages.dev/ai/data/vbo1-pitch-team.json"
+    },
+    {
+      "name": "vbo2-bat-club.json",
+      "url": "https://vbocbo.pages.dev/ai/data/vbo2-bat-club.json"
+    },
+    {
+      "name": "vbo2-bat-league.json",
+      "url": "https://vbocbo.pages.dev/ai/data/vbo2-bat-league.json"
+    },
+    {
+      "name": "vbo2-bat-team.json",
+      "url": "https://vbocbo.pages.dev/ai/data/vbo2-bat-team.json"
+    },
+    {
+      "name": "vbo2-pitch-club.json",
+      "url": "https://vbocbo.pages.dev/ai/data/vbo2-pitch-club.json"
+    },
+    {
+      "name": "vbo2-pitch-league.json",
+      "url": "https://vbocbo.pages.dev/ai/data/vbo2-pitch-league.json"
+    },
+    {
+      "name": "vbo2-pitch-team.json",
+      "url": "https://vbocbo.pages.dev/ai/data/vbo2-pitch-team.json"
+    },
+    {
+      "name": "vbo3-bat-club.json",
+      "url": "https://vbocbo.pages.dev/ai/data/vbo3-bat-club.json"
+    },
+    {
+      "name": "vbo3-bat-league.json",
+      "url": "https://vbocbo.pages.dev/ai/data/vbo3-bat-league.json"
+    },
+    {
+      "name": "vbo3-bat-team.json",
+      "url": "https://vbocbo.pages.dev/ai/data/vbo3-bat-team.json"
+    },
+    {
+      "name": "vbo3-pitch-club.json",
+      "url": "https://vbocbo.pages.dev/ai/data/vbo3-pitch-club.json"
+    },
+    {
+      "name": "vbo3-pitch-league.json",
+      "url": "https://vbocbo.pages.dev/ai/data/vbo3-pitch-league.json"
+    },
+    {
+      "name": "vbo3-pitch-team.json",
+      "url": "https://vbocbo.pages.dev/ai/data/vbo3-pitch-team.json"
+    },
+    {
+      "name": "vbo4-bat-club.json",
+      "url": "https://vbocbo.pages.dev/ai/data/vbo4-bat-club.json"
+    },
+    {
+      "name": "vbo4-bat-league.json",
+      "url": "https://vbocbo.pages.dev/ai/data/vbo4-bat-league.json"
+    },
+    {
+      "name": "vbo4-bat-team.json",
+      "url": "https://vbocbo.pages.dev/ai/data/vbo4-bat-team.json"
+    },
+    {
+      "name": "vbo4-pitch-club.json",
+      "url": "https://vbocbo.pages.dev/ai/data/vbo4-pitch-club.json"
+    },
+    {
+      "name": "vbo4-pitch-league.json",
+      "url": "https://vbocbo.pages.dev/ai/data/vbo4-pitch-league.json"
+    },
+    {
+      "name": "vbo4-pitch-team.json",
+      "url": "https://vbocbo.pages.dev/ai/data/vbo4-pitch-team.json"
+    },
+    {
+      "name": "vbo4post-bat-club.json",
+      "url": "https://vbocbo.pages.dev/ai/data/vbo4post-bat-club.json"
+    },
+    {
+      "name": "vbo4post-bat-league.json",
+      "url": "https://vbocbo.pages.dev/ai/data/vbo4post-bat-league.json"
+    },
+    {
+      "name": "vbo4post-bat-team.json",
+      "url": "https://vbocbo.pages.dev/ai/data/vbo4post-bat-team.json"
+    },
+    {
+      "name": "vbo4post-pitch-club.json",
+      "url": "https://vbocbo.pages.dev/ai/data/vbo4post-pitch-club.json"
+    },
+    {
+      "name": "vbo4post-pitch-league.json",
+      "url": "https://vbocbo.pages.dev/ai/data/vbo4post-pitch-league.json"
+    },
+    {
+      "name": "vbo4post-pitch-team.json",
+      "url": "https://vbocbo.pages.dev/ai/data/vbo4post-pitch-team.json"
+    },
+    {
+      "name": "wbo0-bat-club.json",
+      "url": "https://vbocbo.pages.dev/ai/data/wbo0-bat-club.json"
+    },
+    {
+      "name": "wbo0-bat-league.json",
+      "url": "https://vbocbo.pages.dev/ai/data/wbo0-bat-league.json"
+    },
+    {
+      "name": "wbo0-bat-team.json",
+      "url": "https://vbocbo.pages.dev/ai/data/wbo0-bat-team.json"
+    },
+    {
+      "name": "wbo0-pitch-club.json",
+      "url": "https://vbocbo.pages.dev/ai/data/wbo0-pitch-club.json"
+    },
+    {
+      "name": "wbo0-pitch-league.json",
+      "url": "https://vbocbo.pages.dev/ai/data/wbo0-pitch-league.json"
+    },
+    {
+      "name": "wbo0-pitch-team.json",
+      "url": "https://vbocbo.pages.dev/ai/data/wbo0-pitch-team.json"
+    },
+    {
+      "name": "wbo1-bat-club.json",
+      "url": "https://vbocbo.pages.dev/ai/data/wbo1-bat-club.json"
+    },
+    {
+      "name": "wbo1-bat-league.json",
+      "url": "https://vbocbo.pages.dev/ai/data/wbo1-bat-league.json"
+    },
+    {
+      "name": "wbo1-bat-team.json",
+      "url": "https://vbocbo.pages.dev/ai/data/wbo1-bat-team.json"
+    },
+    {
+      "name": "wbo1-pitch-club.json",
+      "url": "https://vbocbo.pages.dev/ai/data/wbo1-pitch-club.json"
+    },
+    {
+      "name": "wbo1-pitch-league.json",
+      "url": "https://vbocbo.pages.dev/ai/data/wbo1-pitch-league.json"
+    },
+    {
+      "name": "wbo1-pitch-team.json",
+      "url": "https://vbocbo.pages.dev/ai/data/wbo1-pitch-team.json"
+    },
+    {
+      "name": "wbo2-bat-club.json",
+      "url": "https://vbocbo.pages.dev/ai/data/wbo2-bat-club.json"
+    },
+    {
+      "name": "wbo2-bat-league.json",
+      "url": "https://vbocbo.pages.dev/ai/data/wbo2-bat-league.json"
+    },
+    {
+      "name": "wbo2-bat-team.json",
+      "url": "https://vbocbo.pages.dev/ai/data/wbo2-bat-team.json"
+    },
+    {
+      "name": "wbo2-pitch-club.json",
+      "url": "https://vbocbo.pages.dev/ai/data/wbo2-pitch-club.json"
+    },
+    {
+      "name": "wbo2-pitch-league.json",
+      "url": "https://vbocbo.pages.dev/ai/data/wbo2-pitch-league.json"
+    },
+    {
+      "name": "wbo2-pitch-team.json",
+      "url": "https://vbocbo.pages.dev/ai/data/wbo2-pitch-team.json"
+    },
+    {
+      "name": "wbo3-bat-club.json",
+      "url": "https://vbocbo.pages.dev/ai/data/wbo3-bat-club.json"
+    },
+    {
+      "name": "wbo3-bat-league.json",
+      "url": "https://vbocbo.pages.dev/ai/data/wbo3-bat-league.json"
+    },
+    {
+      "name": "wbo3-bat-team.json",
+      "url": "https://vbocbo.pages.dev/ai/data/wbo3-bat-team.json"
+    },
+    {
+      "name": "wbo3-pitch-club.json",
+      "url": "https://vbocbo.pages.dev/ai/data/wbo3-pitch-club.json"
+    },
+    {
+      "name": "wbo3-pitch-league.json",
+      "url": "https://vbocbo.pages.dev/ai/data/wbo3-pitch-league.json"
+    },
+    {
+      "name": "wbo3-pitch-team.json",
+      "url": "https://vbocbo.pages.dev/ai/data/wbo3-pitch-team.json"
+    }
+  ],
+  "note": "Historical archive from bundled portal sources; current season records and subsequent administrator changes use live API. IP counts outs; 3 outs = 1 inning."
+}
