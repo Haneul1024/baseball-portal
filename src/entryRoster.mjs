@@ -37,7 +37,7 @@ export function buildEntries(players,content,moveSeasons,teamId,playerMoves,isRe
  }
  const base={},display=[];
  for(const [team,rows] of Object.entries(groups)){
-  const config=content.entries?.[team];const ordinary=rows.filter(r=>!r.military&&!r.development);const oversized=ordinary.length>32;
+  const config=content.entries?.[team];const ordinary=rows.filter(r=>!r.military&&config?.[r.id]!=='military'&&!r.development);const oversized=ordinary.length>32;
   base[team]=rows.map(r=>({...r,entry:r.military?'military':config?.[r.id]|| (config?'unassigned':r.development?'second':oversized?'unassigned':'first')}));
   for(const r of base[team]){
    const destination=affiliates[team]&&['second','rehab'].includes(r.entry)?affiliates[team]:team;
@@ -49,3 +49,5 @@ export function buildEntries(players,content,moveSeasons,teamId,playerMoves,isRe
  const identityKeys={...players.identityKeys};for(const [id,p] of Object.entries(profiles)){if(!identityKeys[p.identityKey])identityKeys[p.identityKey]=id;const old='NEW:'+encodeURIComponent(p.identityKey);if(!identityKeys[old])identityKeys[old]=id;}
  return {...players,profiles,identityKeys,rosters:[...history,...display],entryBase:base};
 }
+
+/* PORTAL_FEATURES_V1 */
