@@ -279,3 +279,15 @@ tr.sub-row td.batter-name-cell{padding-left:8px}
 @media(max-width:380px){
  .portal-header .brand img{width:60px;height:39px}
 }
+
+.portal-header .live-nav-row{display:flex;align-items:center;gap:16px}
+.portal-header .live-nav-row nav.shell{flex:1;min-width:0;padding:0;margin:0;width:auto}
+.live-player-search{position:relative;display:flex;align-items:stretch;flex:0 1 224px;min-width:160px;border:1px solid #ffffff55;border-radius:6px;background:#fff;color:#17243a}
+.live-player-search input:not([type=hidden]){width:100%;min-width:0;border:0;border-radius:5px 0 0 5px;padding:8px 9px;background:white;color:#17243a;font:inherit;font-size:13px}
+.live-player-search button{display:grid;place-items:center;border:0;border-radius:0 5px 5px 0;background:white;padding:0 12px;color:#741b26}
+.live-search-icon{width:13px;height:13px;border:2px solid currentColor;border-radius:50%;position:relative}
+.live-search-icon::after{content:"";width:7px;height:2px;background:currentColor;position:absolute;right:-6px;bottom:-3px;transform:rotate(45deg);transform-origin:left center}
+@media(max-width:920px){.portal-header .live-nav-row{flex-wrap:wrap;gap:6px;padding-bottom:8px}.portal-header .live-nav-row nav.shell{flex:1 0 100%}.live-player-search{flex:0 1 100%;margin-left:auto}}
+@media(max-width:760px){.portal-header .live-nav-row nav.shell{width:100%;padding-block:4px}.live-player-search input:not([type=hidden]){min-height:44px;font-size:16px}}
+
+/* PORTAL_FEATURES_V1 */

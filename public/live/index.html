@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#741b26">
   <title>실시간 중계 | VBO &amp; CBO 공식 포털</title>
   <link rel="icon" href="assets/league.webp">
-  <link rel="stylesheet" href="live.css?v=1.0.9">
+  <link rel="stylesheet" href="live.css?v=1.1.0">
 </head>
 <body>
   <a class="skip" href="#main">본문 바로가기</a>
@@ -18,7 +18,7 @@
         <a class="active" href="/#VBO/홈" aria-current="true">VBO</a>
       </div>
     </div>
-    <div class="nav-wrap"><nav class="shell" aria-label="포털 메뉴">
+    <div class="nav-wrap"><div class="shell live-nav-row"><nav class="shell" aria-label="포털 메뉴">
       <a href="/#VBO/홈">홈</a>
       <a href="/#VBO/일정·결과">일정·결과</a>
       <a class="selected" href="index.html" aria-current="page">LIVE</a>
@@ -27,7 +27,7 @@
       <a href="/#VBO/구단">구단</a>
       <a href="/#VBO/선수이동현황">선수이동현황</a>
       <a href="/#VBO/역사관">역사관</a>
-    </nav></div>
+    </nav><form class="live-player-search" action="/" method="get" role="search"><input type="hidden" name="league" value="VBO"><input name="playerSearch" aria-label="양대 리그 선수 검색" placeholder="선수명 검색" required maxlength="100"><button aria-label="검색" type="submit"><span aria-hidden="true" class="live-search-icon"></span></button></form></div></div>
   </header>
   <nav class="club-strip" aria-label="VBO 구단 바로가기">
     <div class="shell club-strip-inner">
@@ -103,3 +103,5 @@
   <script src="live.js?v=1.0.8" defer></script>
 </body>
 </html>
+
+<!-- PORTAL_FEATURES_V1 -->
