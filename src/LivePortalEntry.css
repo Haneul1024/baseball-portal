@@ -1,0 +1,28 @@
+/* LIVE entry · VBO only. No changes to roster, official scores, or admin logic. */
+.portal .nav-wrap .live-portal-nav {
+ display:inline-flex;align-items:center;justify-content:center;
+ white-space:nowrap;border-bottom:3px solid transparent;
+ padding:17px 2px 14px;font-size:14px;font-weight:700;
+ color:var(--header-muted);text-decoration:none;
+}
+.portal .nav-wrap .live-portal-nav:hover {color:white;border-bottom-color:#ffffff55}
+.portal .hero-actions-live {display:flex;gap:8px 10px;align-items:center;flex-wrap:wrap}
+.portal .hero-actions-live .live-home-entry {
+ display:inline-flex;align-items:center;gap:15px;justify-content:space-between;
+ padding:11px 16px;border:1px solid #cba3aa;border-radius:5px;
+ color:var(--header,#741b26);background:#fff9fa;text-decoration:none;font-weight:800;
+}
+.portal .hero-actions-live .live-home-entry:hover{background:#f5e3e6}
+.portal .live-portal-nav:focus-visible{outline:2px solid white;outline-offset:2px}
+.portal .live-home-entry:focus-visible{outline:2px solid var(--header,#741b26);outline-offset:2px}
+@media(max-width:760px){
+ .portal .nav-wrap .live-portal-nav {min-width:0;min-height:44px;padding:9px 3px 6px;font-size:12px;white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+ .portal .hero-actions-live .live-home-entry{padding:9px 12px;font-size:13px}
+}
+
+/* Keep the official score as-is, and place the verified match link just below it. */
+.portal.vbo .live-game-entry{display:flex;justify-content:center;margin-top:5px}
+.portal.vbo .live-game-link{display:inline-flex;align-items:center;gap:3px;padding:3px 8px;line-height:1.35;border:1px solid #ded1d4;border-radius:4px;font-size:11px;font-weight:700;color:#8f2033;background:#faf3f4;text-decoration:none;white-space:nowrap}
+.portal.vbo .live-game-link:hover{background:#f1e0e3;border-color:#af6674}
+.portal.vbo .live-game-link.is-live{background:#9a2136;color:white;border-color:#9a2136}
+.portal.vbo .live-game-link:focus-visible{outline:2px solid #9a2136;outline-offset:2px}

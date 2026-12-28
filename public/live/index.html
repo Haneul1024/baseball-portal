@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#741b26">
+  <title>실시간 중계 | VBO &amp; CBO 공식 포털</title>
+  <link rel="icon" href="assets/league.webp">
+  <link rel="stylesheet" href="live.css?v=1.0.8">
+</head>
+<body>
+  <a class="skip" href="#main">본문 바로가기</a>
+  <header class="header">
+    <div class="shell top">
+      <a class="brand" href="/#VBO/홈"><img src="assets/portal-brand.webp" alt=""><span>VBO &amp; CBO <b>공식 포털</b></span></a>
+      <div class="league-links" aria-label="리그 선택">
+        <a class="active" href="/#VBO/홈">VBO</a>
+        <a href="/#CBO/홈">CBO</a>
+      </div>
+    </div>
+    <div class="nav-wrap"><nav class="shell" aria-label="포털 메뉴">
+      <a href="/#VBO/홈">홈</a>
+      <a href="/#VBO/일정·결과">일정·결과</a>
+      <a class="selected" href="index.html" aria-current="page">LIVE</a>
+      <a href="/#VBO/순위">순위</a>
+      <a href="/#VBO/기록실">기록실</a>
+      <a href="/#VBO/구단">구단</a>
+      <a href="/#VBO/선수이동현황">선수이동현황</a>
+      <a href="/#VBO/역사관">역사관</a>
+    </nav></div>
+  </header>
+  <main id="main" class="shell" tabindex="-1">
+    <div class="page-head">
+      <div><div class="context"><span class="league-dot"></span> VBO LEAGUE</div><h1>실시간 중계</h1></div>
+      <a class="back-link" id="portal-back-link" href="/#VBO/홈"><span aria-hidden="true">←</span> 포털 홈</a>
+    </div>
+    <div id="demo-notice" class="notice demo-notice" hidden>저장된 경기 화면 미리보기 · 실시간 데이터가 아닙니다.</div>
+    <div id="connection-notice" class="notice" role="status" hidden><span id="connection-text"></span><button id="retry" type="button">다시 시도</button></div>
+    <div class="match-section">
+      <div class="section-heading"><h2>진행 경기 <span id="live-count" class="count" hidden></span></h2><div id="season-label" class="season-label"></div></div>
+      <div id="live-list" class="match-list" aria-label="진행 경기 목록"></div>
+      <div id="live-empty" class="list-empty">경기 데이터를 불러오는 중입니다.</div>
+    </div>
+    <div id="game-content" hidden>
+      <section id="scoreboard" class="card scoreboard" aria-label="경기 점수">
+        <div class="scoreboard-head"><div class="match-meta" id="match-meta"></div><span id="status-pill" class="status"></span></div>
+        <div class="scoreboard-grid">
+          <div id="away-team" class="score-team"></div>
+          <div class="score-center"><div class="score-numbers"><span id="away-score">–</span><span class="score-colon">:</span><span id="home-score">–</span></div><div id="inning-label" class="inning-label"></div></div>
+          <div id="home-team" class="score-team"></div>
+        </div>
+        <div id="score-bottom" class="score-bottom" hidden></div>
+      </section>
+      <section id="situation" class="card situation" aria-label="현재 경기 상황" hidden>
+        <div class="section-title"><h2>경기 상황</h2><span id="play-tag" class="play-tag" hidden></span></div>
+        <div class="situation-grid">
+          <div class="current-player" id="current-batter"></div>
+          <div class="diamond-panel">
+            <div class="diamond-field" role="img" id="diamond" aria-label="주자 상황">
+              <div class="dirt-diamond" aria-hidden="true"></div><div class="grass-diamond" aria-hidden="true"></div>
+              <div class="base-position second"><span class="base" id="base-2"></span><span id="runner-2" class="runner"></span></div>
+              <div class="base-position third"><span class="base" id="base-3"></span><span id="runner-3" class="runner"></span></div>
+              <div class="base-position first"><span class="base" id="base-1"></span><span id="runner-1" class="runner"></span></div>
+              <div class="home-plate" aria-hidden="true"></div><span class="mound" aria-hidden="true"></span>
+            </div>
+            <div class="outs"><span>OUT</span><div id="out-lights" class="out-lights" aria-label="아웃카운트"></div></div>
+          </div>
+          <div class="current-player" id="current-pitcher"></div>
+        </div>
+      </section>
+      <section id="records" class="card records">
+        <div class="section-title"><h2>경기 기록</h2></div>
+        <div id="record-loading" class="record-empty" hidden>경기 기록을 불러오는 중입니다.</div>
+        <div id="record-grids" class="record-sections"></div>
+      </section>
+    </div>
+    <div id="no-selection" class="card waiting" hidden>
+      <div class="waiting-ball" aria-hidden="true"><span></span><span></span></div>
+      <h2>현재 진행 중인 경기가 없습니다.</h2>
+      <p>공식 경기가 시작되면 이곳에서 실시간으로 확인할 수 있습니다.</p>
+      <a href="/#VBO/일정·결과">일정·결과 보기 <span aria-hidden="true">→</span></a>
+    </div>
+    <section id="finished-section" class="match-section finished-section">
+      <div class="section-heading"><h2>종료 경기</h2></div>
+      <div id="finished-list" class="match-list" aria-label="종료 경기"></div>
+      <div id="finished-empty" class="list-empty">종료 경기 중계 기록이 없습니다.</div>
+    </section>
+  </main>
+  <footer class="footer"><div class="shell footer-inner"><div><img src="assets/league.webp" alt="VBO"><strong>VBO &amp; CBO 공식 포털</strong></div><span>© VBO &amp; CBO</span></div></footer>
+  <noscript>실시간 중계를 확인하려면 JavaScript를 활성화해야 합니다.</noscript>
+  <script src="live.js?v=1.0.8" defer></script>
+</body>
+</html>
