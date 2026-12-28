@@ -6,16 +6,16 @@
   <meta name="theme-color" content="#741b26">
   <title>실시간 중계 | VBO &amp; CBO 공식 포털</title>
   <link rel="icon" href="assets/league.webp">
-  <link rel="stylesheet" href="live.css?v=1.0.8">
+  <link rel="stylesheet" href="live.css?v=1.0.9">
 </head>
 <body>
   <a class="skip" href="#main">본문 바로가기</a>
-  <header class="header">
+  <header class="header portal-header">
     <div class="shell top">
-      <a class="brand" href="/#VBO/홈"><img src="assets/portal-brand.webp" alt=""><span>VBO &amp; CBO <b>공식 포털</b></span></a>
+      <a class="brand" href="/#CBO/홈"><img src="assets/portal-brand.webp" alt="" aria-hidden="true"><span>VBO &amp; CBO <b>공식 포털</b><small>VBO X CBO Official Portal Site</small></span></a>
       <div class="league-links" aria-label="리그 선택">
-        <a class="active" href="/#VBO/홈">VBO</a>
         <a href="/#CBO/홈">CBO</a>
+        <a class="active" href="/#VBO/홈" aria-current="true">VBO</a>
       </div>
     </div>
     <div class="nav-wrap"><nav class="shell" aria-label="포털 메뉴">
@@ -29,9 +29,21 @@
       <a href="/#VBO/역사관">역사관</a>
     </nav></div>
   </header>
+  <nav class="club-strip" aria-label="VBO 구단 바로가기">
+    <div class="shell club-strip-inner">
+      <a class="league-emblem" href="/#VBO/홈" aria-label="VBO 홈" title="VBO 홈"><img src="assets/league.webp" alt=""></a>
+      <a class="club-link" href="/#VBO/구단/cj" aria-label="CJ위치스" title="CJ위치스"><img src="assets/cj.png" alt=""></a>
+      <a class="club-link" href="/#VBO/구단/dmrt" aria-label="DMRT 플러스" title="DMRT 플러스"><img src="assets/dmrt.png" alt=""></a>
+      <a class="club-link" href="/#VBO/구단/ks" aria-label="KS 나이츠" title="KS 나이츠"><img src="assets/ks.png" alt=""></a>
+      <a class="club-link" href="/#VBO/구단/lu" aria-label="LU Stars" title="LU Stars"><img src="assets/lu.webp" alt=""></a>
+      <a class="club-link" href="/#VBO/구단/bal" aria-label="북악 라베가" title="북악 라베가"><img src="assets/bal.webp" alt=""></a>
+      <a class="club-link" href="/#VBO/구단/seureopge" aria-label="스럽게 처음처럼" title="스럽게 처음처럼"><img src="assets/seureopge.webp" alt=""></a>
+    </div>
+  </nav>
   <main id="main" class="shell" tabindex="-1">
+    <div class="portal-context"><span><span class="league-dot"></span> VBO LEAGUE <span class="portal-slash">/</span> 실시간 중계</span></div>
     <div class="page-head">
-      <div><div class="context"><span class="league-dot"></span> VBO LEAGUE</div><h1>실시간 중계</h1></div>
+      <div><div class="portal-eyebrow">VBO / LEAGUE CENTER</div><h1>실시간 중계</h1></div>
       <a class="back-link" id="portal-back-link" href="/#VBO/홈"><span aria-hidden="true">←</span> 포털 홈</a>
     </div>
     <div id="demo-notice" class="notice demo-notice" hidden>저장된 경기 화면 미리보기 · 실시간 데이터가 아닙니다.</div>
