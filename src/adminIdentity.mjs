@@ -4,6 +4,11 @@ const blocks=['rosters','records','awards','recordAffiliations'];
 export function undoBlocked(r,rules){const i=rules.findIndex(x=>x.id===r.id);return i>=0&&rules.slice(i+1).some(x=>[x.from,x.to].some(id=>id===r.from||id===r.to));}
 export function splitGroupsConflict(r,rules){return rules.some(x=>x.type==='split'&&x.from===r.from&&x.groups.some(k=>r.groups.includes(k)));}
 export const rowKey=r=>JSON.stringify([r.season||'',r.latestTeam||r.team||'']);
+export function identityMergeConflict(from,to,rules){
+ if(rules.some(r=>r.from===to||r.to===to))return true;
+ const involved=rules.filter(r=>r.from===from||r.to===from);
+ return involved.length>0&&!(involved.length===1&&involved[0].type==='split'&&involved[0].to===from&&involved[0].from!==to);
+}
 export function applyIdentityRules(original,rules=[]){
  const p=Object.fromEntries(Object.entries(original.profiles).map(([id,v])=>[id,{...v,sourceKeys:[v.identityKey],sourceIdentities:[{name:v.name,key:v.identityKey}],...Object.fromEntries(blocks.map(k=>[k,(v[k]||[]).slice()]))}]));
  const aliases={...original.identityKeys};const routes={};let rosters=original.rosters.slice();const warnings=[];
