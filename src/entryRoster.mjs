@@ -4,6 +4,12 @@ export const entryTeams=['ks','bal','cj','dmrt','lu','seureopge','ax','gs','nave
 const current=r=>['vbo5','cbo2'].includes(r.season);
 const clean=s=>String(s||'').replace(/\s/g,'');
 const transitions=new Set(['군보류','군보류해제','군복귀','현역복귀','영입','트레이드','방출','은퇴','웨이버공시','FA','복귀']);
+function militaryStamp(m,team){
+ const text=JSON.stringify([team,m.season,m.date,m.no,m.name,m.from,m.to]);
+ let h=14695981039346656037n;
+ for(const c of text)h=BigInt.asUintN(64,(h^BigInt(c.codePointAt(0)))*1099511628211n);
+ return h.toString(16).padStart(16,'0');
+}
 const militarySeed=new Set(['박진우','신민재','홍성민','오동건']);
 export function buildEntries(players,content,moveSeasons,teamId,playerMoves,isRetired){
  const profiles={...players.profiles}, history=players.rosters.filter(r=>!current(r)), groups={};
@@ -33,11 +39,23 @@ export function buildEntries(players,content,moveSeasons,teamId,playerMoves,isRe
   if(clean(later?.type)!=='군보류'||p.adminStatus==='은퇴')continue;
   profiles[id]=p;
   const old=(groups[team]||[]).find(r=>r.id===id);const source=[...p.rosters,...p.records].filter(r=>(r.latestTeam||r.team)===team).at(-1);
-  if(old)old.military=true;else add({id,name:p.name,displayName:p.displayName,team,season:m.season,position:source?.position||'-',salary:null,development:false,entryOrigin:team,military:true});
+  const stamp=militaryStamp(later,team);
+  if(old){old.military=true;old.releaseStamp=stamp;}else add({releaseStamp:stamp,id,name:p.name,displayName:p.displayName,team,season:m.season,position:source?.position||'-',salary:null,development:false,entryOrigin:team,military:true});
  }
  const base={},display=[];
  for(const [team,rows] of Object.entries(groups)){
-  const config=content.entries?.[team];const ordinary=rows.filter(r=>!r.military&&config?.[r.id]!=='military'&&!r.development);const oversized=ordinary.length>32;
+  const saved=content.entries?.[team];
+  const config=saved?{...saved}:null;
+  for(const r of rows){
+   const v=config?.[r.id];
+   if(v?.startsWith('release:')){
+    const [,stamp,choice]=v.split(':');
+    if(r.releaseStamp===stamp){r.military=false;config[r.id]=choice;}
+    else if(!r.military)config[r.id]=choice;
+    else delete config[r.id];
+   }
+  }
+  const ordinary=rows.filter(r=>!r.military&&config?.[r.id]!=='military'&&!r.development);const oversized=ordinary.length>32;
   base[team]=rows.map(r=>({...r,entry:r.military?'military':config?.[r.id]|| (config?'unassigned':r.development?'second':oversized?'unassigned':'first')}));
   for(const r of base[team]){
    const destination=affiliates[team]&&['second','rehab'].includes(r.entry)?affiliates[team]:team;

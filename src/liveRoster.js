@@ -1,4 +1,4 @@
-import {temporaryId,planPromotions} from './idPromotion.mjs'
+import {temporaryId,longSplitId,planPromotions,withPromotionAliases,identitySnapshot,compareIdentityPromotion} from './idPromotion.mjs'
 import {applyOfficialHonours} from './officialHonours.mjs'
 import officialHonours from './data/honours-draft.json'
 import {reconcileRecords} from './recordProfiles.mjs'
@@ -65,30 +65,17 @@ function merge(content){
 function makePlayers(content){
  const raw=merge(content);
  const result=buildEntries(applyAdminExtras(applyOfficialHonours(applyIdentityRules(raw,content.identityRules),officialHonours),content),content,currentMoves().seasons,teamId,ownedPlayerMoves,isRetired);
- const identityKeys={...result.identityKeys};
- for(const [old,id] of Object.entries(content.idPromotions||{})){const resolved=identityKeys[id]|| (result.profiles[id]?id:null);if(resolved)identityKeys[old]=resolved;}
- return {...result,identityKeys};
+ return withPromotionAliases(result,content.idPromotions||{});
 }
 const makeState=()=>({players:makePlayers(currentAdminContent()),status:sources.vbo.status,updatedAt:sources.vbo.updatedAt,cboStatus:sources.cbo.status,cboUpdatedAt:sources.cbo.updatedAt});let state=makeState();
-// Compare the complete visible player graph, roster, and entry data after normalizing only IDs.
-const stable=x=>Array.isArray(x)?x.map(stable):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,stable(x[k])])):x;
-function snapshot(p,map={}){
- const id=x=>map[x]||x;
- const row=r=>({...r,...(r.id?{id:id(r.id)}:{})});
- const profiles=Object.fromEntries(Object.entries(p.profiles).map(([k,v])=>[id(k),{...v,rosters:v.rosters.map(row)}]));
- return JSON.stringify(stable({profiles,rosters:p.rosters.map(row),entryBase:Object.fromEntries(Object.entries(p.entryBase||{}).map(([k,v])=>[k,v.map(row)])),warnings:p.identityWarnings||[]}));
-}
+// Preview the complete visible player graph before and after applying the exact same migration.
 export function previewIdPromotion(content){
- const before=makePlayers(content);const candidates=[...new Set([...before.rawIds,...Object.keys(before.profiles)].filter(id=>id.startsWith('NEW:')))];if(candidates.some(id=>!temporaryId(id)))throw Error('허용 형식을 벗어난 임시 ID를 먼저 검수하세요.');const ids=candidates;
+ const before=makePlayers(content);const candidates=[...new Set([...before.rawIds,...Object.keys(before.profiles)].filter(id=>id.startsWith('NEW:')||longSplitId(id)))];if(candidates.some(id=>!temporaryId(id)))throw Error('허용 형식을 벗어난 임시 ID를 먼저 검수하세요.');const ids=candidates;
  const plan=planPromotions(content,ids,Object.values(registry));
  const after=makePlayers(plan.content);
- const mismatches=[];
- if(before.identityWarnings?.length||after.identityWarnings?.length)mismatches.push('기존 식별 규칙 충돌을 먼저 해결하세요.');
- if(snapshot(before,plan.map)!==snapshot(after))mismatches.push('전환 전후 선수·기록·엔트리 데이터가 일치하지 않습니다.');
- for(const [old,prior] of Object.entries(before.identityKeys)){if(prior&&after.identityKeys[old]!== (plan.map[prior]||prior))mismatches.push('기존 주소 연결 충돌: '+old);}
- for(const [key,value] of Object.entries(before.adminRoutes||{})){const [source,group]=JSON.parse(key);const next=JSON.stringify([plan.map[source]||source,group]);if(after.adminRoutes?.[next]!== (plan.map[value]||value))mismatches.push('분리 경로 연결 충돌: '+source);}
+ const mismatches=compareIdentityPromotion(before,after,plan.map);
  const dormant=Object.keys(plan.added).filter(k=>!ids.includes(k));
- return {ids,added:plan.added,mismatches,dormant,signature:snapshot(before),profileCount:Object.keys(before.profiles).length,remaining:Object.keys(after.profiles).filter(id=>id.startsWith('NEW:')).length};
+ return {ids,added:plan.added,mismatches,dormant,existingWarnings:before.identityWarnings||[],signature:identitySnapshot(before),profileCount:Object.keys(before.profiles).length,remaining:Object.keys(after.profiles).filter(temporaryId).length};
 }
 const emit=()=>{state=makeState();listeners.forEach(f=>f())};
 let rebuildTimer;
